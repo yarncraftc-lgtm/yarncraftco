@@ -1,0 +1,558 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
+import {
+  BookOpen,
+  Download,
+  Heart,
+  Home,
+  Layers,
+  Lock,
+  Search,
+  ShoppingBag,
+  Tag,
+  User,
+} from "lucide-react";
+import { isShopSaleActive } from "@/lib/pricing";
+import type { PublicSettings } from "@/lib/serializers";
+import { useCart } from "@/components/storefront/cart-provider";
+import { SewVelvetBrand, SewVelvetMark } from "@/components/brand/sewvelvet-logo";
+
+const AuthModal = dynamic(
+  () => import("@/components/auth/auth-modal").then((m) => m.AuthModal),
+  { ssr: false },
+);
+
+interface EtsyHeaderProps {
+  settings: PublicSettings | null;
+  search?: string;
+  onSearchChange?: (value: string) => void;
+  favoriteCount?: number;
+  onlyFavorites?: boolean;
+  onToggleFavoritesFilter?: () => void;
+}
+
+export function EtsyHeader({
+  settings,
+  search = "",
+  onSearchChange,
+  favoriteCount = 0,
+  onlyFavorites = false,
+  onToggleFavoritesFilter,
+}: EtsyHeaderProps) {
+  const router = useRouter();
+  const { data: session } = useSession();
+  const { itemCount, setCartOpen } = useCart();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authDefaultTab, setAuthDefaultTab] = useState<"signin" | "signup">("signin");
+  const [authCallbackUrl, setAuthCallbackUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const authParam = params.get("auth");
+    if (authParam === "signin" || authParam === "signup") {
+      setAuthDefaultTab(authParam);
+      setAuthCallbackUrl(params.get("callbackUrl"));
+      setAuthModalOpen(true);
+    }
+  }, []);
+
+  const handleAuthModalOpenChange = (open: boolean) => {
+    setAuthModalOpen(open);
+    if (!open && typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("auth") || url.searchParams.has("callbackUrl")) {
+        url.searchParams.delete("auth");
+        url.searchParams.delete("callbackUrl");
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    }
+  };
+  const storeName = settings?.storeName ?? "SewVelvet";
+  const saleActive = isShopSaleActive(settings?.shopSale);
+
+  const accountHref = session?.user
+    ? session.user.role === "ADMIN" || session.user.role === "STAFF"
+      ? "/admin"
+      : "/account"
+    : "/auth/login";
+  const accountLabel = session?.user
+    ? session.user.role === "ADMIN" || session.user.role === "STAFF"
+      ? "Admin"
+      : "Account"
+    : "Sign in";
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!onSearchChange) {
+      const formData = new FormData(event.currentTarget);
+      const q = String(formData.get("q") ?? "").trim();
+      router.push(q ? `/?q=${encodeURIComponent(q)}` : "/");
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-[#EAEAEA] bg-white/95 backdrop-blur">
+      {saleActive && settings?.shopSale && (
+        <div className="bg-[#222222] px-4 py-1.5 text-center text-xs font-medium text-white">
+          <span className="inline-flex items-center gap-1.5">
+            <Tag className="h-3.5 w-3.5 text-[#C2593F]" />
+            <span>
+              {settings.shopSale.label || "Whole-Shop Sale"}: {settings.shopSale.percent}% off all
+              digital products
+            </span>
+          </span>
+        </div>
+      )}
+      <div className="container mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          {settings?.storeLogoUrl ? (
+            <>
+              <Image
+                src={settings.storeLogoUrl}
+                alt={storeName}
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-full object-cover"
+              />
+              <span className="font-serif text-xl font-bold tracking-tight text-[#C2593F] sm:text-2xl">
+                {storeName}
+              </span>
+            </>
+          ) : (
+            <SewVelvetBrand name={storeName} />
+          )}
+        </Link>
+
+        <form
+          onSubmit={handleSubmit}
+          className="order-3 flex w-full items-center rounded-full border-2 border-[#222222] bg-[#F7F5F2] py-1 pl-4 pr-1.5 transition-colors focus-within:bg-white md:order-2 md:max-w-xl md:flex-1"
+        >
+          <input
+            id="store-search-input"
+            name="q"
+            type="search"
+            aria-label="Search digital products"
+            placeholder="Search templates, ebooks, UI kits, or prompts..."
+            value={onSearchChange ? search : undefined}
+            defaultValue={!onSearchChange ? search : undefined}
+            onChange={onSearchChange ? (e) => onSearchChange(e.target.value) : undefined}
+            className="w-full bg-transparent text-sm text-[#222222] placeholder:text-[#757575] focus:outline-none"
+          />
+          <button
+            type="submit"
+            aria-label="Search"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C2593F] text-white transition-transform hover:scale-105 hover:bg-[#A34630]"
+          >
+            <Search className="h-4 w-4" />
+          </button>
+        </form>
+
+        <div className="order-2 flex items-center gap-1.5 md:order-3">
+          <Link
+            href="/blog"
+            className="hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5] md:inline-flex"
+          >
+            <BookOpen className="h-4 w-4 text-[#C2593F]" />
+            <span>Free Patterns</span>
+          </Link>
+
+          <div className="hidden md:block">
+            {onToggleFavoritesFilter ? (
+              <button
+                type="button"
+                onClick={onToggleFavoritesFilter}
+                aria-pressed={onlyFavorites}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                  onlyFavorites
+                    ? "bg-[#F5E8E2] text-[#222222]"
+                    : "text-[#222222] hover:bg-[#F5F5F5]"
+                }`}
+              >
+                <Heart
+                  className={`h-4 w-4 ${
+                    onlyFavorites || favoriteCount > 0 ? "fill-[#C2593F] text-[#C2593F]" : ""
+                  }`}
+                />
+                <span>Favorites</span>
+                {favoriteCount > 0 && (
+                  <span className="rounded-full bg-[#222222] px-1.5 py-0.5 text-[11px] leading-none text-white">
+                    {favoriteCount}
+                  </span>
+                )}
+              </button>
+            ) : (
+              <Link
+                href="/?favorites=1"
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5]"
+              >
+                <Heart
+                  className={`h-4 w-4 ${favoriteCount > 0 ? "fill-[#C2593F] text-[#C2593F]" : ""}`}
+                />
+                <span>Favorites</span>
+                {favoriteCount > 0 && (
+                  <span className="rounded-full bg-[#222222] px-1.5 py-0.5 text-[11px] leading-none text-white">
+                    {favoriteCount}
+                  </span>
+                )}
+              </Link>
+            )}
+          </div>
+
+          {session?.user ? (
+            <Link
+              href={accountHref}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5]"
+            >
+              <User className="h-4 w-4" />
+              <span className="hidden sm:inline">{accountLabel}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5]"
+            >
+              <User className="h-4 w-4" />
+              <span className="hidden sm:inline">Sign in</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Open cart (${itemCount} items)`}
+            className="relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5]"
+          >
+            <ShoppingBag className="h-5 w-5" />
+            <span className="hidden sm:inline">Cart</span>
+            {itemCount > 0 && (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C2593F] px-1.5 text-[11px] font-bold leading-none text-white">
+                {itemCount}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+      {authModalOpen && (
+        <AuthModal
+          open={authModalOpen}
+          onOpenChange={handleAuthModalOpenChange}
+          defaultTab={authDefaultTab}
+          callbackUrl={authCallbackUrl}
+        />
+      )}
+    </header>
+  );
+}
+
+interface MobileIosBottomNavProps {
+  favoriteCount?: number;
+  onlyFavorites?: boolean;
+  onToggleFavorites?: () => void;
+  categories?: string[];
+  activeCategory?: string | null;
+  onSelectCategory?: (category: string | null) => void;
+}
+
+export function MobileIosBottomNav({
+  favoriteCount = 0,
+  onlyFavorites = false,
+  onToggleFavorites,
+  onSelectCategory,
+}: MobileIosBottomNavProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { itemCount, isCartOpen, setCartOpen } = useCart();
+  const { data: session } = useSession();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+
+  const accountHref = session?.user
+    ? session.user.role === "ADMIN" || session.user.role === "STAFF"
+      ? "/admin"
+      : "/account"
+    : "/auth/login";
+  const accountLabel = session?.user
+    ? session.user.role === "ADMIN" || session.user.role === "STAFF"
+      ? "Admin"
+      : "Account"
+    : "Sign in";
+
+  const handleHome = () => {
+    if (pathname === "/") {
+      if (onlyFavorites && onToggleFavorites) {
+        onToggleFavorites();
+      }
+      if (onSelectCategory) {
+        onSelectCategory(null);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push("/");
+    }
+  };
+
+  const handleFavorites = () => {
+    if (onToggleFavorites) {
+      onToggleFavorites();
+    } else {
+      router.push("/?favorites=1");
+    }
+  };
+
+  const isBlogActive = pathname === "/blog" || pathname?.startsWith("/blog/");
+  const isAccountActive =
+    pathname === "/account" || pathname?.startsWith("/auth") || pathname?.startsWith("/admin");
+
+  const activeTabIndex = authModalOpen
+    ? 4
+    : isCartOpen
+      ? 2
+      : isAccountActive
+        ? 4
+        : onlyFavorites
+          ? 3
+          : isBlogActive
+            ? 1
+            : 0;
+
+  return (
+    <>
+      <nav
+        aria-label="Mobile navigation"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] md:hidden"
+      >
+        <div className="pointer-events-auto relative mx-auto max-w-md transform-gpu rounded-[26px] border border-black/[0.08] bg-white/95 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.10)] backdrop-blur-md">
+          {/* Animated Sliding iOS Active Pill */}
+          <div className="pointer-events-none absolute inset-1.5">
+            <div
+              className="h-full w-1/5 rounded-[22px] bg-[#C2593F]/[0.12] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              style={{ transform: `translateX(${activeTabIndex * 100}%)` }}
+            />
+          </div>
+
+          <div className="relative grid h-[52px] grid-cols-5">
+            <button
+              type="button"
+              onClick={handleHome}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
+                activeTabIndex === 0 ? "text-[#C2593F]" : "text-[#6E6E73]"
+              }`}
+            >
+              <Home
+                className={`h-[20px] w-[20px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  activeTabIndex === 0 ? "-translate-y-0.5 scale-110" : ""
+                }`}
+                strokeWidth={activeTabIndex === 0 ? 2.3 : 1.8}
+              />
+              <span>Home</span>
+            </button>
+
+            <Link
+              href="/blog"
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
+                activeTabIndex === 1 ? "text-[#C2593F]" : "text-[#6E6E73]"
+              }`}
+            >
+              <BookOpen
+                className={`h-[20px] w-[20px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  activeTabIndex === 1 ? "-translate-y-0.5 scale-110" : ""
+                }`}
+                strokeWidth={activeTabIndex === 1 ? 2.3 : 1.8}
+              />
+              <span>Patterns</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
+                activeTabIndex === 2 ? "text-[#C2593F]" : "text-[#6E6E73]"
+              }`}
+            >
+              <span
+                className={`relative transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  activeTabIndex === 2 ? "-translate-y-0.5 scale-110" : ""
+                }`}
+              >
+                <ShoppingBag
+                  className="h-[20px] w-[20px]"
+                  strokeWidth={activeTabIndex === 2 ? 2.3 : 1.8}
+                />
+                {itemCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2593F] px-1 text-[9px] font-bold leading-none text-white shadow-sm">
+                    {itemCount}
+                  </span>
+                )}
+              </span>
+              <span>Cart</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleFavorites}
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
+                activeTabIndex === 3 ? "text-[#C2593F]" : "text-[#6E6E73]"
+              }`}
+            >
+              <span
+                className={`relative transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                  activeTabIndex === 3 ? "-translate-y-0.5 scale-110" : ""
+                }`}
+              >
+                <Heart
+                  className={`h-[20px] w-[20px] ${
+                    onlyFavorites ? "fill-[#C2593F] text-[#C2593F]" : ""
+                  }`}
+                  strokeWidth={activeTabIndex === 3 ? 2.3 : 1.8}
+                />
+                {favoriteCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#222222] px-1 text-[9px] font-bold leading-none text-white shadow-sm">
+                    {favoriteCount}
+                  </span>
+                )}
+              </span>
+              <span>Saved</span>
+            </button>
+
+            {session?.user ? (
+              <Link
+                href={accountHref}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
+                  activeTabIndex === 4 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                }`}
+              >
+                <User
+                  className={`h-[20px] w-[20px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    activeTabIndex === 4 ? "-translate-y-0.5 scale-110" : ""
+                  }`}
+                  strokeWidth={activeTabIndex === 4 ? 2.3 : 1.8}
+                />
+                <span>{accountLabel}</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(true)}
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
+                  activeTabIndex === 4 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                }`}
+              >
+                <User
+                  className={`h-[20px] w-[20px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    activeTabIndex === 4 ? "-translate-y-0.5 scale-110" : ""
+                  }`}
+                  strokeWidth={activeTabIndex === 4 ? 2.3 : 1.8}
+                />
+                <span>Sign in</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </nav>
+
+      {authModalOpen && (
+        <AuthModal open={authModalOpen} onOpenChange={setAuthModalOpen} />
+      )}
+    </>
+  );
+}
+
+export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
+  const storeName = settings?.storeName ?? "SewVelvet";
+  const expiryHours = settings?.policy?.downloadExpiryHours ?? 72;
+  const maxDownloads = settings?.policy?.maxDownloads ?? 3;
+
+  return (
+    <footer className="mt-16 border-t border-[#EAEAEA] bg-[#F7F5F2] pb-24 text-[#222222] md:pb-12">
+      <div className="container mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="grid gap-6 border-b border-[#E5E3DD] pb-10 sm:grid-cols-3">
+          <div className="flex items-start gap-3">
+            <Download className="mt-0.5 h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.8} />
+            <div>
+              <h3 className="font-semibold">Instant Download</h3>
+              <p className="mt-1 text-sm text-[#595959]">
+                Your download links become active immediately after payment is confirmed.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.8} />
+            <div>
+              <h3 className="font-semibold">Protected Access</h3>
+              <p className="mt-1 text-sm text-[#595959]">
+                Up to {maxDownloads} downloads valid for {expiryHours} hours via encrypted links.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Layers className="mt-0.5 h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.8} />
+            <div>
+              <h3 className="font-semibold">Curated Digital Goods</h3>
+              <p className="mt-1 text-sm text-[#595959]">
+                Templates, ebooks, and creative kits ready to use with zero shipping fees.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-sm text-[#595959] sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2.5">
+            <SewVelvetMark className="h-6 w-6" />
+            <span className="font-serif text-base font-bold text-[#1F1D1B]">
+              {storeName.trim().toLowerCase() === "sewvelvet" ? (
+                <>
+                  Sew<span className="text-[#C2593F]">Velvet</span>
+                </>
+              ) : (
+                <span className="text-[#C2593F]">{storeName}</span>
+              )}
+            </span>
+            <span className="text-[#757575]">· Copyright {new Date().getFullYear()} - Digital Downloads</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href="/" className="underline-offset-4 hover:text-[#222222] hover:underline">
+              Catalog
+            </Link>
+            <Link href="/blog" className="underline-offset-4 hover:text-[#222222] hover:underline">
+              Blog
+            </Link>
+            <Link href="/about" className="underline-offset-4 hover:text-[#222222] hover:underline">
+              About Us
+            </Link>
+            <Link href="/contact" className="underline-offset-4 hover:text-[#222222] hover:underline">
+              Contact Us
+            </Link>
+            <Link
+              href="/privacy-policy"
+              className="underline-offset-4 hover:text-[#222222] hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="underline-offset-4 hover:text-[#222222] hover:underline">
+              Terms
+            </Link>
+            <Link
+              href="/refund-policy"
+              className="underline-offset-4 hover:text-[#222222] hover:underline"
+            >
+              Refund Policy
+            </Link>
+            <Link
+              href="/disclaimer"
+              className="underline-offset-4 hover:text-[#222222] hover:underline"
+            >
+              Disclaimer
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

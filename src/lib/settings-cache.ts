@@ -1,0 +1,28 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { prisma } from "@/lib/prisma";
+import { deserializeSettings, toPublicSettings } from "@/lib/serializers";
+
+export const SETTINGS_CACHE_TAG = "settings";
+
+const fetchLatestSettingsRecord = unstable_cache(
+  async () => {
+    return prisma.settings.findFirst({ orderBy: { createdAt: "desc" } });
+  },
+  ["latest-settings-record"],
+  { revalidate: 60, tags: [SETTINGS_CACHE_TAG] },
+);
+
+export const getCachedSettingsRecord = cache(async () => {
+  return fetchLatestSettingsRecord();
+});
+
+export const getCachedSettings = cache(async () => {
+  const record = await getCachedSettingsRecord();
+  return record ? deserializeSettings(record) : null;
+});
+
+export const getCachedPublicSettings = cache(async () => {
+  const record = await getCachedSettingsRecord();
+  return toPublicSettings(record);
+});

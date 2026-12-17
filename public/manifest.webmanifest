@@ -1,0 +1,26 @@
+{
+  "name": "SewVelvet — Instant Digital Downloads",
+  "short_name": "SewVelvet",
+  "description": "Instant digital marketplace for sewing patterns, craft templates, ebooks, and creative assets.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F2",
+  "theme_color": "#C2593F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

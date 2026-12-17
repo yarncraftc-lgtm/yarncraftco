@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <defs>
+    <linearGradient id="sv-logo-bg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C2593F" />
+      <stop offset="100%" stop-color="#8A3724" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(2, 2)">
+    <rect width="44" height="44" rx="12" fill="url(#sv-logo-bg)" />
+    <rect
+      x="3.5"
+      y="3.5"
+      width="37"
+      height="37"
+      rx="9"
+      stroke="#F7F5F2"
+      stroke-opacity="0.32"
+      stroke-width="1.1"
+      stroke-dasharray="2.8 2.8"
+    />
+    <path
+      d="M30.2 14.8C30.2 11.8 26.8 10.5 22.5 10.5C18.1 10.5 14.8 12.6 14.8 15.7C14.8 19.2 19 20.5 22.9 21.7C26.7 22.9 29.7 24.3 29.7 27.9C29.7 31.5 26 33.5 21.6 33.5C17.4 33.5 14.1 31.9 13.8 28.8"
+      stroke="#F7F5F2"
+      stroke-width="2.9"
+      stroke-linecap="round"
+    />
+    <path
+      d="M32.1 11.9L12.3 31.7"
+      stroke="#F5E8E2"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-opacity="0.9"
+    />
+    <circle cx="29.9" cy="14.1" r="1.5" fill="#8A3724" stroke="#F7F5F2" stroke-width="1.2" />
+  </g>
+  <text
+    x="58"
+    y="32"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="27"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >
+    <tspan fill="#1F1D1B">Sew</tspan><tspan fill="#C2593F">Velvet</tspan>
+  </text>
+</svg>
