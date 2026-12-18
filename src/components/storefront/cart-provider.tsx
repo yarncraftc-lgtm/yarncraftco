@@ -354,7 +354,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 </div>
                 <p className="text-sm font-medium text-[#222222]">Your cart is empty</p>
                 <p className="max-w-xs text-xs text-[#595959]">
-                  Explore digital templates, ebooks, and creative kits to add them here.
+                  Explore crochet patterns, amigurumi plushies, and craft guides to add them here.
                 </p>
               </div>
             ) : (

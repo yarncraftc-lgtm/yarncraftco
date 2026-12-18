@@ -22,6 +22,7 @@ import { isShopSaleActive } from "@/lib/pricing";
 import type { PublicSettings } from "@/lib/serializers";
 import { useCart } from "@/components/storefront/cart-provider";
 import { SewVelvetBrand, SewVelvetMark } from "@/components/brand/sewvelvet-logo";
+import { openCookieConsentBanner } from "@/components/storefront/cookie-consent-banner";
 
 const AuthModal = dynamic(
   () => import("@/components/auth/auth-modal").then((m) => m.AuthModal),
@@ -46,6 +47,7 @@ export function EtsyHeader({
   onToggleFavoritesFilter,
 }: EtsyHeaderProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { data: session } = useSession();
   const { itemCount, setCartOpen } = useCart();
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -138,8 +140,8 @@ export function EtsyHeader({
             id="store-search-input"
             name="q"
             type="search"
-            aria-label="Search digital products"
-            placeholder="Search templates, ebooks, UI kits, or prompts..."
+            aria-label="Search crochet patterns and craft guides"
+            placeholder="Search crochet patterns, amigurumi animals, plushies..."
             value={onSearchChange ? search : undefined}
             defaultValue={!onSearchChange ? search : undefined}
             onChange={onSearchChange ? (e) => onSearchChange(e.target.value) : undefined}
@@ -240,6 +242,55 @@ export function EtsyHeader({
           </button>
         </div>
       </div>
+
+      {/* Primary Site Navigation */}
+      <nav
+        aria-label="Primary navigation"
+        className="border-t border-[#F0EDE8] bg-[#FAF9F7]/90"
+      >
+        <div className="container mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 text-xs font-medium text-[#4B4742] sm:gap-2 sm:px-6 sm:text-sm">
+          <Link
+            href="/"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname === "/"
+                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+            }`}
+          >
+            All Patterns
+          </Link>
+          <Link
+            href="/blog"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname?.startsWith("/blog")
+                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+            }`}
+          >
+            Free Guides &amp; Blog
+          </Link>
+          <Link
+            href="/about"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname === "/about"
+                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+            }`}
+          >
+            About
+          </Link>
+          <Link
+            href="/contact"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname === "/contact"
+                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+            }`}
+          >
+            Contact
+          </Link>
+        </div>
+      </nav>
       {authModalOpen && (
         <AuthModal
           open={authModalOpen}
@@ -494,9 +545,9 @@ export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
           <div className="flex items-start gap-3">
             <Layers className="mt-0.5 h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.8} />
             <div>
-              <h3 className="font-semibold">Curated Digital Goods</h3>
+              <h3 className="font-semibold">Curated Pattern Library</h3>
               <p className="mt-1 text-sm text-[#595959]">
-                Templates, ebooks, and creative kits ready to use with zero shipping fees.
+                Crochet &amp; amigurumi PDF patterns ready to download with zero shipping fees.
               </p>
             </div>
           </div>
@@ -541,6 +592,13 @@ export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
             >
               Cookie Policy
             </Link>
+            <button
+              type="button"
+              onClick={openCookieConsentBanner}
+              className="underline-offset-4 hover:text-[#222222] hover:underline"
+            >
+              Cookie Preferences
+            </button>
             <Link
               href="/dmca"
               className="underline-offset-4 hover:text-[#222222] hover:underline"
