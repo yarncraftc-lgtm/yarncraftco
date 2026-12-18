@@ -170,16 +170,17 @@ export default async function BlogIndexPage() {
                   </Link>
                 )}
                 <div className="flex flex-1 flex-col">
-                  <time
-                    dateTime={(post.publishedAt ?? post.createdAt).toISOString()}
-                    className="text-xs text-[#6B7280]"
-                  >
-                    {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </time>
+                  <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
+                    <span className="font-medium text-[#374151]">By Muhammad Tanveer Yaseen</span>
+                    <span>·</span>
+                    <time dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>
+                      {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </time>
+                  </div>
                   <Link
                     href={`/blog/${post.slug}`}
                     className="mt-1 font-serif text-lg font-semibold leading-snug text-[#111827] group-hover:underline"

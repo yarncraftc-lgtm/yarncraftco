@@ -8,12 +8,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms of Service and digital product licensing terms for SewVelvet (sewvelvet.com).",
+    "Terms of Service and digital product licensing terms for SewVelvet (www.sewvelvet.com).",
   alternates: { canonical: "/terms" },
   openGraph: {
     title: `Terms & Conditions | ${siteConfig.name}`,
     description:
-      "Terms of Service and digital product licensing terms for SewVelvet (sewvelvet.com).",
+      "Terms of Service and digital product licensing terms for SewVelvet (www.sewvelvet.com).",
     url: `${siteConfig.url}/terms`,
   },
 };
@@ -26,7 +26,7 @@ export default function TermsPage() {
       lastUpdated="December 2026"
     >
       <p>
-        By accessing or purchasing from <strong>SewVelvet</strong> (https://sewvelvet.com), you
+        By accessing or purchasing from <strong>SewVelvet</strong> (https://www.sewvelvet.com), you
         agree to be bound by these Terms &amp; Conditions. Please read them carefully before using
         our website or downloading our digital files.
       </p>

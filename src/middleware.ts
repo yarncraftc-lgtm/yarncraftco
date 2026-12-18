@@ -3,7 +3,17 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  // Prevent search engines from indexing parameterized homepage filter/search URLs
+  if (
+    pathname === "/" &&
+    (searchParams.has("tag") || searchParams.has("q") || searchParams.has("favorites"))
+  ) {
+    const response = NextResponse.next();
+    response.headers.set("X-Robots-Tag", "noindex, follow");
+    return response;
+  }
 
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
     const token = await getToken({
@@ -54,5 +64,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/", "/admin/:path*", "/api/admin/:path*"],
 };

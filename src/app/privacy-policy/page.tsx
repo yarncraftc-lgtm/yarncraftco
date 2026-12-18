@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
     >
       <p>
         At <strong>SewVelvet</strong> (accessible from{" "}
-        <a href="https://sewvelvet.com">https://sewvelvet.com</a>), protecting the privacy of
+        <a href="https://www.sewvelvet.com">https://www.sewvelvet.com</a>), protecting the privacy of
         our visitors and customers is a top priority. This Privacy Policy explains what information
         we collect, how we use it, and your rights regarding your personal data.
       </p>

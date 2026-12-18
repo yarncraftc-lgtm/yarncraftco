@@ -10,6 +10,7 @@ import { safeCompareStrings } from "@/lib/tokens";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { PurchaseTracker } from "@/components/storefront/purchase-tracker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
 
@@ -137,6 +138,18 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
 
   return (
     <main className="container mx-auto max-w-3xl space-y-8 px-4 py-8 sm:py-12">
+      {isPaid && (
+        <PurchaseTracker
+          transactionId={normalizedOrder.orderNumber}
+          value={normalizedOrder.totalIDR}
+          items={normalizedOrder.items.map((item) => ({
+            item_id: item.productId,
+            item_name: item.title,
+            price: item.priceIDR,
+            quantity: item.quantity ?? 1,
+          }))}
+        />
+      )}
       <Card>
         <CardHeader className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">

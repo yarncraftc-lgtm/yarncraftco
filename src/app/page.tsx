@@ -34,7 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = `Explore ${productCount > 0 ? `${productCount}+ ` : ""}curated digital downloads, crochet patterns, templates, and creative kits at ${storeName}${saleSuffix}. Instant access right after checkout.`;
 
   return {
-    title: `${storeName} — Instant Digital Downloads${saleSuffix}`,
+    title: {
+      absolute: `${storeName} — Instant Digital Crochet Patterns${saleSuffix}`,
+    },
     description,
     alternates: { canonical: "/" },
     openGraph: {

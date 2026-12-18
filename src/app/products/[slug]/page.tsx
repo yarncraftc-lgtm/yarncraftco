@@ -52,7 +52,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   const normalized = toPublicProduct(product);
-  const title = normalized.seoTitle || normalized.title;
+  const rawTitle = (normalized.seoTitle || normalized.title).trim();
+  const title = rawTitle.replace(/\s*[|—–-]\s*sewvelvet\s*$/i, "").trim();
   const description = normalized.seoDescription || normalized.shortDescription;
   const rawImage = normalized.images[0] || siteConfig.ogImage;
   const image = rawImage.startsWith("http")

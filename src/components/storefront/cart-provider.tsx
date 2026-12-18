@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/sheet";
 import { formatIDR } from "@/lib/currency";
 import { getEffectivePrice, type ShopSaleConfig } from "@/lib/pricing";
+import { trackAddToCart, trackBeginCheckout } from "@/lib/analytics";
 import type { PublicProduct } from "@/lib/serializers";
 import {
   checkoutSchema,
@@ -154,6 +155,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
         persist(next);
         return next;
       });
+      trackAddToCart({
+        item_id: product.id,
+        item_name: product.title,
+        price: effectivePriceIDR,
+        quantity: 1,
+        item_category: product.tags[0] || "Crochet Pattern",
+      });
       toast.success("Added to cart", { description: product.title });
       if (options?.openDrawer) {
         setCartOpen(true);
@@ -226,9 +234,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
           quantity: item.quantity,
         })),
       );
+      trackBeginCheckout(
+        items.map((item) => ({
+          item_id: item.productId,
+          item_name: item.title,
+          price: item.unitPriceIDR,
+          quantity: item.quantity,
+        })),
+        subtotalIDR,
+      );
       setCheckoutOpen(true);
     },
-    [form, items, session?.user?.email, session?.user?.name],
+    [form, items, session?.user?.email, session?.user?.name, subtotalIDR],
   );
 
   const openCheckoutForProduct = useCallback(
@@ -251,6 +268,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
           quantity: 1,
         },
       ]);
+      trackBeginCheckout(
+        [
+          {
+            item_id: product.id,
+            item_name: product.title,
+            price: effectivePriceIDR,
+            quantity: 1,
+            item_category: product.tags[0] || "Crochet Pattern",
+          },
+        ],
+        effectivePriceIDR,
+      );
       setCheckoutOpen(true);
     },
     [form, session?.user?.email, session?.user?.name, shopSale],

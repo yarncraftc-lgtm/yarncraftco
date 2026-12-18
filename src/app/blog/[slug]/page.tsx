@@ -84,7 +84,10 @@ export async function generateMetadata({
   }
 
   const storeName = settings?.storeName || siteConfig.name;
-  const title = post.seoTitle || post.title;
+  const title = (post.seoTitle || post.title)
+    .trim()
+    .replace(/\s*[|—–-]\s*sewvelvet\s*$/i, "")
+    .trim();
   const description = (
     post.seoDescription ||
     post.excerpt ||

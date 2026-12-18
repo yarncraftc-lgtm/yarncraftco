@@ -93,7 +93,9 @@ export function Storefront({
         counts.set(tag, (counts.get(tag) ?? 0) + 1);
       });
     });
-    return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8);
   }, [products]);
 
   const categories = useMemo(() => tagCounts.map(([tag]) => tag), [tagCounts]);

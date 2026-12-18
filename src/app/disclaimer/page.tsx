@@ -26,7 +26,7 @@ export default function DisclaimerPage() {
     >
       <p>
         The information, tutorials, blog articles, and digital products provided on{" "}
-        <strong>SewVelvet</strong> (https://sewvelvet.com) are published in good faith for
+        <strong>SewVelvet</strong> (https://www.sewvelvet.com) are published in good faith for
         general informational and creative purposes.
       </p>
 

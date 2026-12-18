@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { formatIDR } from "@/lib/currency";
 import { getEffectivePrice } from "@/lib/pricing";
+import { trackViewItem } from "@/lib/analytics";
 import type { PublicProduct, PublicSettings } from "@/lib/serializers";
 import {
   EtsyFooter,
@@ -135,8 +136,16 @@ export function EtsyProductDetail({
     };
   }, [product.slug, session?.user]);
 
-  // Record product view once per visit (rate-limited per IP on server)
+  // Record product view once per visit (rate-limited per IP on server) + GA4 view_item
   useEffect(() => {
+    const { effectivePriceIDR } = getEffectivePrice(product, settings?.shopSale);
+    trackViewItem({
+      item_id: product.id,
+      item_name: product.title,
+      price: effectivePriceIDR,
+      item_category: product.tags[0] || "Crochet Pattern",
+    });
+
     let active = true;
     fetch(`/api/products/${encodeURIComponent(product.slug)}/view`, { method: "POST" })
       .then((res) => res.json())
@@ -149,7 +158,7 @@ export function EtsyProductDetail({
     return () => {
       active = false;
     };
-  }, [product.slug]);
+  }, [product, settings?.shopSale]);
 
   const reviewStats = useMemo(() => {
     const count = reviews.length;
