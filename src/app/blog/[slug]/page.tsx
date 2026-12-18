@@ -41,8 +41,11 @@ export async function generateStaticParams() {
 }
 
 function toAbsoluteUrl(src: string): string {
-  if (src.startsWith("http://") || src.startsWith("https://")) return src;
-  return `${siteConfig.url}${src.startsWith("/") ? "" : "/"}${src}`;
+  const abs =
+    src.startsWith("http://") || src.startsWith("https://")
+      ? src
+      : `${siteConfig.url}${src.startsWith("/") ? "" : "/"}${src}`;
+  return abs.replace(/^https?:\/\/sewvelvet\.com\//i, "https://www.sewvelvet.com/");
 }
 
 function extractMarkdownImages(content: string): Array<{ alt: string; url: string }> {
@@ -279,9 +282,10 @@ export default async function BlogArticlePage({
         wordCount,
         inLanguage: "en-US",
         author: {
-          "@type": "Organization",
-          name: storeName,
-          url: siteConfig.url,
+          "@type": "Person",
+          name: "Muhammad Tanveer Yaseen",
+          jobTitle: "Founder & Pattern Curator",
+          url: `${siteConfig.url}/about`,
         },
         publisher: {
           "@type": "Organization",
@@ -336,18 +340,7 @@ export default async function BlogArticlePage({
         </nav>
 
         <article itemScope itemType="https://schema.org/BlogPosting">
-          <header className="space-y-3">
-            <time
-              dateTime={(post.publishedAt ?? post.createdAt).toISOString()}
-              itemProp="datePublished"
-              className="block text-xs font-medium text-[#6B7280]"
-            >
-              {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </time>
+          <header className="space-y-4">
             <h1
               itemProp="headline"
               className="font-serif text-2xl font-semibold leading-tight tracking-tight text-[#111827] sm:text-4xl"
@@ -359,6 +352,45 @@ export default async function BlogArticlePage({
                 {post.excerpt}
               </p>
             )}
+            <div className="flex flex-wrap items-center gap-3 border-y border-[#EAEAEA] py-3 text-xs text-[#595959]">
+              <Link href="/about" className="flex items-center gap-2.5 group">
+                <Image
+                  src="/founder-avatar.svg"
+                  alt="Muhammad Tanveer Yaseen"
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full border border-[#E5E3DD]"
+                />
+                <div>
+                  <span
+                    itemProp="author"
+                    itemScope
+                    itemType="https://schema.org/Person"
+                    className="block font-semibold text-[#1F1D1B] group-hover:text-[#C2593F]"
+                  >
+                    <span itemProp="name">Muhammad Tanveer Yaseen</span>
+                  </span>
+                  <span className="block text-[11px] text-[#6B7280]">
+                    Founder &amp; Pattern Curator, {storeName}
+                  </span>
+                </div>
+              </Link>
+              <span className="hidden text-[#D4CFC9] sm:inline">·</span>
+              <time
+                dateTime={(post.publishedAt ?? post.createdAt).toISOString()}
+                itemProp="datePublished"
+                className="font-medium text-[#595959]"
+              >
+                Published{" "}
+                {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </time>
+              <span className="text-[#D4CFC9]">·</span>
+              <span>{Math.max(2, Math.round(wordCount / 200))} min read</span>
+            </div>
           </header>
 
           {post.coverImage && (
@@ -390,6 +422,39 @@ export default async function BlogArticlePage({
               productsBySlug={productsBySlug}
             />
           </div>
+
+          <aside
+            aria-label="About the author"
+            className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-[#EAEAEA] bg-[#F7F5F2] p-5 sm:flex-row sm:items-center"
+          >
+            <Image
+              src="/founder-avatar.svg"
+              alt="Muhammad Tanveer Yaseen"
+              width={64}
+              height={64}
+              className="h-16 w-16 shrink-0 rounded-full border border-[#E5E3DD]"
+            />
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold tracking-wider text-[#C2593F] uppercase">
+                About the Author
+              </p>
+              <p className="font-serif text-base font-semibold text-[#1F1D1B]">
+                Muhammad Tanveer Yaseen
+              </p>
+              <p className="text-xs leading-relaxed text-[#595959]">
+                Founder &amp; Pattern Curator at {storeName}. Focused on beginner-friendly amigurumi
+                crochet tutorials, yarn &amp; hook sizing guides, and instant-download PDF patterns.{" "}
+                <Link href="/about" className="font-medium text-[#C2593F] underline underline-offset-2">
+                  Read more about SewVelvet
+                </Link>{" "}
+                or{" "}
+                <Link href="/contact" className="font-medium text-[#C2593F] underline underline-offset-2">
+                  ask a question
+                </Link>
+                .
+              </p>
+            </div>
+          </aside>
         </article>
 
         {linkedProduct && pricing && (

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, Clock, HelpCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { LegalPageShell } from "@/components/storefront/legal-page-shell";
+import { ContactForm } from "@/components/storefront/contact-form";
 
 export const revalidate = 3600;
 
@@ -26,10 +27,14 @@ export default function ContactPage() {
       subtitle="Need help with an order, download link, or pattern question? We are here to help."
     >
       <p>
-        If you have questions about any digital product on <strong>SewVelvet</strong>, need
+        If you have questions about any digital pattern on <strong>SewVelvet</strong>, need
         assistance accessing your download, or would like to reach out regarding partnerships or
-        feedback, please contact us using the details below.
+        feedback, send us a message using the form below or email us directly.
       </p>
+
+      <div className="pt-1">
+        <ContactForm />
+      </div>
 
       <div className="grid gap-4 pt-2 sm:grid-cols-2">
         <div className="rounded-xl border border-[#EAEAEA] bg-[#F7F5F2] p-5">

@@ -114,9 +114,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ];
       const uniqueImages = Array.from(
         new Set(
-          rawImages.map((img) =>
-            img.startsWith("http") ? img : `${siteConfig.url}${img.startsWith("/") ? "" : "/"}${img}`,
-          ),
+          rawImages.map((img) => {
+            const abs = img.startsWith("http")
+              ? img
+              : `${siteConfig.url}${img.startsWith("/") ? "" : "/"}${img}`;
+            return abs.replace(/^https?:\/\/sewvelvet\.com\//i, "https://www.sewvelvet.com/");
+          }),
         ),
       ).slice(0, 10);
 
