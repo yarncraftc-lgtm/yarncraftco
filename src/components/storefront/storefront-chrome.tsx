@@ -535,6 +535,18 @@ export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
             >
               Privacy Policy
             </Link>
+            <Link
+              href="/cookie-policy"
+              className="underline-offset-4 hover:text-[#222222] hover:underline"
+            >
+              Cookie Policy
+            </Link>
+            <Link
+              href="/dmca"
+              className="underline-offset-4 hover:text-[#222222] hover:underline"
+            >
+              DMCA
+            </Link>
             <Link href="/terms" className="underline-offset-4 hover:text-[#222222] hover:underline">
               Terms
             </Link>

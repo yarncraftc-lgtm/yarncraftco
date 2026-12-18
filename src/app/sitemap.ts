@@ -32,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [products, blogPosts] = await Promise.all([
       prisma.product.findMany({
         where: { isActive: true, deletedAt: null },
-        select: { slug: true, updatedAt: true, images: true, tags: true },
+        select: { slug: true, updatedAt: true, images: true },
         orderBy: { updatedAt: "desc" },
       }),
       prisma.blogPost.findMany({
@@ -71,6 +71,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
       {
         url: `${siteConfig.url}/privacy-policy`,
+        lastModified: latestModified,
+        changeFrequency: "monthly",
+        priority: 0.5,
+      },
+      {
+        url: `${siteConfig.url}/cookie-policy`,
+        lastModified: latestModified,
+        changeFrequency: "monthly",
+        priority: 0.5,
+      },
+      {
+        url: `${siteConfig.url}/dmca`,
         lastModified: latestModified,
         changeFrequency: "monthly",
         priority: 0.5,
@@ -117,21 +129,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
-    const tagLastMod = new Map<string, Date>();
-
     const productEntries: MetadataRoute.Sitemap = products.map((product) => {
       const images = parseJsonArray(product.images)
         .map((img) => (img.startsWith("http") ? img : `${siteConfig.url}${img.startsWith("/") ? "" : "/"}${img}`))
         .slice(0, 5);
-
-      for (const tag of parseJsonArray(product.tags)) {
-        const normalized = tag.trim().toLowerCase();
-        if (!normalized) continue;
-        const prev = tagLastMod.get(normalized);
-        if (!prev || product.updatedAt > prev) {
-          tagLastMod.set(normalized, product.updatedAt);
-        }
-      }
 
       return {
         url: `${siteConfig.url}/products/${product.slug}`,
@@ -142,16 +143,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
-    const categoryEntries: MetadataRoute.Sitemap = Array.from(tagLastMod.entries()).map(
-      ([tag, lastModified]) => ({
-        url: `${siteConfig.url}/?tag=${encodeURIComponent(tag)}`,
-        lastModified,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      }),
-    );
-
-    return [...baseEntries, ...productEntries, ...blogEntries, ...categoryEntries];
+    // Exclude parameterized /?tag=... query URLs from sitemap so Google only indexes canonical pages
+    return [...baseEntries, ...productEntries, ...blogEntries];
   } catch {
     return [
       {

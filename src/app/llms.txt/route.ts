@@ -35,6 +35,8 @@ export async function GET() {
     `- [Contact](${siteConfig.url}/contact): Order support and inquiries`,
     `- [Refund Policy](${siteConfig.url}/refund-policy): Instant digital download delivery and refund policy`,
     `- [Terms of Service](${siteConfig.url}/terms): Digital pattern licensing terms`,
+    `- [DMCA & Copyright Policy](${siteConfig.url}/dmca): Intellectual property and DMCA takedown procedure`,
+    `- [Cookie Policy](${siteConfig.url}/cookie-policy): Cookie and advertising preferences`,
     "",
     `## Digital Patterns (${products.length})`,
     ...products.map((p) => {
