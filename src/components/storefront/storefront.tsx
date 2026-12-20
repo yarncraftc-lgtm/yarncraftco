@@ -140,12 +140,9 @@ export function Storefront({
       />
 
       <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-3 py-3 sm:gap-6 sm:px-6 sm:py-6">
-        {/* Boutique shop intro */}
-        <section className="rounded-2xl border border-[#F4CAD9] bg-gradient-to-br from-[#FFF5F8] via-white to-[#FCE8EF]/70 px-5 py-5 sm:px-8 sm:py-7">
-          <span className="inline-flex items-center rounded-full bg-[#FCE8EF] px-3 py-1 text-[11px] font-semibold text-[#8C2449]">
-            {storeName} Pattern Shop
-          </span>
-          <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-[#241A1E] sm:text-3xl">
+        {/* Minimal editorial intro so products appear immediately above the fold */}
+        <section className="border-b border-[#F2DCE4] pb-3 sm:pb-5">
+          <h1 className="font-serif text-xl font-semibold tracking-tight text-[#241A1E] sm:text-3xl">
             Digital Crochet Patterns &amp; Creative Downloads
           </h1>
           <p className="mt-1 text-xs text-[#595959] sm:text-sm">

@@ -48,11 +48,11 @@ export function EtsyProductCard({
 
   return (
     <article
-      className={`group flex flex-col rounded-xl border border-[#F2DCE4] bg-white p-2.5 shadow-2xs transition-shadow hover:shadow-md ${
+      className={`group flex flex-col ${
         priority ? "" : "[content-visibility:auto] [contain-intrinsic-size:auto_280px]"
       }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#FCE8EF]/40">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#F2DCE4] bg-[#FCE8EF]/40">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           <Image
             src={cardImageSrc}
