@@ -148,7 +148,7 @@ export function CustomersRetargeting({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Mail className="h-4 w-4 text-[#3D6B59]" />
+            <Mail className="h-4 w-4 text-[#D44D7A]" />
             <span>Send Discount / Retargeting Email</span>
           </CardTitle>
         </CardHeader>
@@ -215,7 +215,7 @@ export function CustomersRetargeting({
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Users className="h-4 w-4 text-[#3D6B59]" />
+            <Users className="h-4 w-4 text-[#D44D7A]" />
             <span>Customer Email List ({filtered.length})</span>
           </CardTitle>
           <Input

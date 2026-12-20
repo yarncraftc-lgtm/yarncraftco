@@ -129,7 +129,7 @@ export function Storefront({
   }, [products, search, activeTag, onlyFavorites, isFavorite, sortBy]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#222222]">
+    <div className="min-h-screen overflow-x-hidden bg-[#FDF9FA] text-[#241A1E]">
       <EtsyHeader
         settings={settings}
         search={search}
@@ -140,10 +140,13 @@ export function Storefront({
       />
 
       <main className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-3 py-3 sm:gap-6 sm:px-6 sm:py-6">
-        {/* Minimal editorial intro so products appear immediately above the fold on mobile */}
-        <section className="border-b border-[#EAEAEA] pb-3 sm:pb-5">
-          <h1 className="font-serif text-xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
-            Digital patterns &amp; creative downloads
+        {/* Boutique shop intro */}
+        <section className="rounded-2xl border border-[#F4CAD9] bg-gradient-to-br from-[#FFF5F8] via-white to-[#FCE8EF]/70 px-5 py-5 sm:px-8 sm:py-7">
+          <span className="inline-flex items-center rounded-full bg-[#FCE8EF] px-3 py-1 text-[11px] font-semibold text-[#8C2449]">
+            {storeName} Pattern Shop
+          </span>
+          <h1 className="mt-2 font-serif text-2xl font-bold tracking-tight text-[#241A1E] sm:text-3xl">
+            Digital Crochet Patterns &amp; Creative Downloads
           </h1>
           <p className="mt-1 text-xs text-[#595959] sm:text-sm">
             Instant PDF &amp; digital file delivery immediately after checkout.
@@ -154,12 +157,12 @@ export function Storefront({
         <section id="catalog" className="space-y-4">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-baseline justify-between gap-2 sm:block">
-              <h2 className="text-base font-semibold text-[#222222] sm:font-serif sm:text-xl">
+              <h2 className="text-base font-semibold text-[#241A1E] sm:font-serif sm:text-xl">
                 {onlyFavorites
                   ? "Saved Favorites"
                   : activeTag
                     ? `Category: ${activeTag}`
-                    : "All Digital Products"}
+                    : "All Digital Patterns"}
               </h2>
               <p className="text-xs text-[#595959]">
                 {filteredProducts.length} of {products.length} items
@@ -174,7 +177,7 @@ export function Storefront({
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortMode)}
-                className="rounded-md border border-[#D4D4D4] bg-white px-2.5 py-1 text-xs font-medium text-[#222222] focus:border-[#222222] focus:outline-none sm:text-sm"
+                className="rounded-full border border-[#F2DCE4] bg-white px-3 py-1.5 text-xs font-medium text-[#241A1E] focus:border-[#D44D7A] focus:outline-none sm:text-sm"
               >
                 <option value="newest">Newest</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -190,8 +193,8 @@ export function Storefront({
               onClick={() => setActiveTag(null)}
               className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 activeTag === null
-                  ? "border-[#222222] bg-[#222222] text-white"
-                  : "border-[#E0E0E0] bg-white text-[#222222] hover:border-[#222222]"
+                  ? "border-[#D44D7A] bg-[#D44D7A] text-white shadow-2xs"
+                  : "border-[#F2DCE4] bg-white text-[#241A1E] hover:border-[#D44D7A] hover:bg-[#FFF5F8]"
               }`}
             >
               All ({products.length})
@@ -203,8 +206,8 @@ export function Storefront({
                 onClick={() => setActiveTag(activeTag === tag ? null : tag)}
                 className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium capitalize transition-colors ${
                   activeTag === tag
-                    ? "border-[#222222] bg-[#222222] text-white"
-                    : "border-[#E0E0E0] bg-white text-[#222222] hover:border-[#222222]"
+                    ? "border-[#D44D7A] bg-[#D44D7A] text-white shadow-2xs"
+                    : "border-[#F2DCE4] bg-white text-[#241A1E] hover:border-[#D44D7A] hover:bg-[#FFF5F8]"
                 }`}
               >
                 {tag} ({count})
@@ -231,8 +234,8 @@ export function Storefront({
           </div>
 
           {filteredProducts.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#D4D4D4] bg-[#F7F5F2] p-10 text-center">
-              <p className="font-medium text-[#222222]">
+            <div className="rounded-2xl border border-dashed border-[#F4CAD9] bg-[#FFF5F8] p-10 text-center">
+              <p className="font-medium text-[#241A1E]">
                 {onlyFavorites
                   ? "You have not saved any favorites yet."
                   : "No products match your search."}
@@ -244,7 +247,7 @@ export function Storefront({
                   setActiveTag(null);
                   setOnlyFavorites(false);
                 }}
-                className="mt-3 rounded-full bg-[#222222] px-5 py-2 text-xs font-semibold text-white hover:bg-[#3a3a3a]"
+                className="mt-3 rounded-full bg-[#D44D7A] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B53762]"
               >
                 Reset Filters
               </button>

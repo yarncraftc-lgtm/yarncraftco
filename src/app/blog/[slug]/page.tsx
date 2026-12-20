@@ -369,7 +369,7 @@ export default async function BlogArticlePage({
                     itemProp="author"
                     itemScope
                     itemType="https://schema.org/Person"
-                    className="block font-semibold text-[#1F1D1B] group-hover:text-[#3D6B59]"
+                    className="block font-semibold text-[#1F1D1B] group-hover:text-[#D44D7A]"
                   >
                     <span itemProp="name">Muhammad Tanveer Yaseen</span>
                   </span>
@@ -438,7 +438,7 @@ export default async function BlogArticlePage({
               className="h-16 w-16 shrink-0 rounded-full border border-[#E5E3DD]"
             />
             <div className="space-y-1">
-              <p className="text-[11px] font-semibold tracking-wider text-[#3D6B59] uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-[#D44D7A] uppercase">
                 About the Author
               </p>
               <p className="font-serif text-base font-semibold text-[#1F1D1B]">
@@ -447,11 +447,11 @@ export default async function BlogArticlePage({
               <p className="text-xs leading-relaxed text-[#595959]">
                 Founder &amp; Pattern Curator at {storeName}. Focused on beginner-friendly amigurumi
                 crochet tutorials, yarn &amp; hook sizing guides, and instant-download PDF patterns.{" "}
-                <Link href="/about" className="font-medium text-[#3D6B59] underline underline-offset-2">
+                <Link href="/about" className="font-medium text-[#D44D7A] underline underline-offset-2">
                   Read more about YarnCraftCo
                 </Link>{" "}
                 or{" "}
-                <Link href="/contact" className="font-medium text-[#3D6B59] underline underline-offset-2">
+                <Link href="/contact" className="font-medium text-[#D44D7A] underline underline-offset-2">
                   ask a question
                 </Link>
                 .

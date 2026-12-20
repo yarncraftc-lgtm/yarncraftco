@@ -41,7 +41,7 @@ export default function AboutPage() {
           className="h-24 w-24 shrink-0 rounded-full border-2 border-white shadow-sm"
         />
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold tracking-wider text-[#3D6B59] uppercase">
+          <p className="text-xs font-semibold tracking-wider text-[#D44D7A] uppercase">
             Founder &amp; Pattern Curator
           </p>
           <h3 className="font-serif text-xl font-semibold text-[#1F1D1B]">

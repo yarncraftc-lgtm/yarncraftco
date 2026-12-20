@@ -47,7 +47,7 @@ export async function LegalPageShell({
           )}
         </header>
 
-        <div className="space-y-6 text-sm leading-7 text-[#374151] sm:text-[15px] [&_a]:font-medium [&_a]:text-[#3D6B59] [&_a]:underline [&_h2]:pt-3 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[#111827] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+        <div className="space-y-6 text-sm leading-7 text-[#374151] sm:text-[15px] [&_a]:font-medium [&_a]:text-[#D44D7A] [&_a]:underline [&_h2]:pt-3 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[#111827] [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
           {children}
         </div>
       </main>

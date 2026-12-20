@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import {
-  BookOpen,
   Download,
   Heart,
   Home,
@@ -15,6 +14,7 @@ import {
   Lock,
   Search,
   ShoppingBag,
+  Store,
   Tag,
   User,
 } from "lucide-react";
@@ -95,7 +95,7 @@ export function EtsyHeader({
     if (!onSearchChange) {
       const formData = new FormData(event.currentTarget);
       const q = String(formData.get("q") ?? "").trim();
-      router.push(q ? `/?q=${encodeURIComponent(q)}` : "/");
+      router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
     }
   };
 
@@ -104,7 +104,7 @@ export function EtsyHeader({
       {saleActive && settings?.shopSale && (
         <div className="bg-[#222222] px-4 py-1.5 text-center text-xs font-medium text-white">
           <span className="inline-flex items-center gap-1.5">
-            <Tag className="h-3.5 w-3.5 text-[#3D6B59]" />
+            <Tag className="h-3.5 w-3.5 text-[#D44D7A]" />
             <span>
               {settings.shopSale.label || "Whole-Shop Sale"}: {settings.shopSale.percent}% off all
               digital products
@@ -123,7 +123,7 @@ export function EtsyHeader({
                 height={32}
                 className="h-8 w-8 rounded-full object-cover"
               />
-              <span className="font-serif text-xl font-bold tracking-tight text-[#3D6B59] sm:text-2xl">
+              <span className="font-serif text-xl font-bold tracking-tight text-[#D44D7A] sm:text-2xl">
                 {storeName}
               </span>
             </>
@@ -150,7 +150,7 @@ export function EtsyHeader({
           <button
             type="submit"
             aria-label="Search"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3D6B59] text-white transition-transform hover:scale-105 hover:bg-[#2E5445]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D44D7A] text-white transition-transform hover:scale-105 hover:bg-[#B53762]"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -158,11 +158,11 @@ export function EtsyHeader({
 
         <div className="order-2 flex items-center gap-1.5 md:order-3">
           <Link
-            href="/blog"
-            className="hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5] md:inline-flex"
+            href="/shop"
+            className="hidden items-center gap-1.5 rounded-full bg-[#FCE8EF] px-3.5 py-2 text-sm font-semibold text-[#8C2449] transition-colors hover:bg-[#F8D6E3] md:inline-flex"
           >
-            <BookOpen className="h-4 w-4 text-[#3D6B59]" />
-            <span>Free Patterns</span>
+            <Store className="h-4 w-4 text-[#D44D7A]" />
+            <span>Shop</span>
           </Link>
 
           <div className="hidden md:block">
@@ -173,13 +173,13 @@ export function EtsyHeader({
                 aria-pressed={onlyFavorites}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                   onlyFavorites
-                    ? "bg-[#E6F0EC] text-[#222222]"
+                    ? "bg-[#FCE8EF] text-[#222222]"
                     : "text-[#222222] hover:bg-[#F5F5F5]"
                 }`}
               >
                 <Heart
                   className={`h-4 w-4 ${
-                    onlyFavorites || favoriteCount > 0 ? "fill-[#3D6B59] text-[#3D6B59]" : ""
+                    onlyFavorites || favoriteCount > 0 ? "fill-[#D44D7A] text-[#D44D7A]" : ""
                   }`}
                 />
                 <span>Favorites</span>
@@ -191,11 +191,11 @@ export function EtsyHeader({
               </button>
             ) : (
               <Link
-                href="/?favorites=1"
+                href="/shop?favorites=1"
                 className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5]"
               >
                 <Heart
-                  className={`h-4 w-4 ${favoriteCount > 0 ? "fill-[#3D6B59] text-[#3D6B59]" : ""}`}
+                  className={`h-4 w-4 ${favoriteCount > 0 ? "fill-[#D44D7A] text-[#D44D7A]" : ""}`}
                 />
                 <span>Favorites</span>
                 {favoriteCount > 0 && (
@@ -235,7 +235,7 @@ export function EtsyHeader({
             <ShoppingBag className="h-5 w-5" />
             <span className="hidden sm:inline">Cart</span>
             {itemCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#3D6B59] px-1.5 text-[11px] font-bold leading-none text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D44D7A] px-1.5 text-[11px] font-bold leading-none text-white">
                 {itemCount}
               </span>
             )}
@@ -246,35 +246,35 @@ export function EtsyHeader({
       {/* Primary Site Navigation */}
       <nav
         aria-label="Primary navigation"
-        className="border-t border-[#F0EDE8] bg-[#FAF9F7]/90"
+        className="border-t border-[#F4E1E8] bg-[#FFF8FA]/90"
       >
         <div className="container mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 text-xs font-medium text-[#4B4742] sm:gap-2 sm:px-6 sm:text-sm">
           <Link
             href="/"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/"
-                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
-                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+              pathname === "/" || pathname?.startsWith("/blog")
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
             }`}
           >
-            All Patterns
+            Blog &amp; Free Guides
           </Link>
           <Link
-            href="/blog"
+            href="/shop"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname?.startsWith("/blog")
-                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
-                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+              pathname === "/shop" || pathname?.startsWith("/products")
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
             }`}
           >
-            Free Guides &amp; Blog
+            Shop
           </Link>
           <Link
             href="/about"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
               pathname === "/about"
-                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
-                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
             }`}
           >
             About
@@ -283,8 +283,8 @@ export function EtsyHeader({
             href="/contact"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
               pathname === "/contact"
-                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
-                : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
             }`}
           >
             Contact
@@ -353,11 +353,11 @@ export function MobileIosBottomNav({
     if (onToggleFavorites) {
       onToggleFavorites();
     } else {
-      router.push("/?favorites=1");
+      router.push("/shop?favorites=1");
     }
   };
 
-  const isBlogActive = pathname === "/blog" || pathname?.startsWith("/blog/");
+  const isShopActive = pathname === "/shop" || pathname?.startsWith("/products/");
   const isAccountActive =
     pathname === "/account" || pathname?.startsWith("/auth") || pathname?.startsWith("/admin");
 
@@ -369,7 +369,7 @@ export function MobileIosBottomNav({
         ? 4
         : onlyFavorites
           ? 3
-          : isBlogActive
+          : isShopActive
             ? 1
             : 0;
 
@@ -383,7 +383,7 @@ export function MobileIosBottomNav({
           {/* Animated Sliding iOS Active Pill */}
           <div className="pointer-events-none absolute inset-1.5">
             <div
-              className="h-full w-1/5 rounded-[22px] bg-[#3D6B59]/[0.12] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              className="h-full w-1/5 rounded-[22px] bg-[#D44D7A]/[0.12] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
               style={{ transform: `translateX(${activeTabIndex * 100}%)` }}
             />
           </div>
@@ -393,7 +393,7 @@ export function MobileIosBottomNav({
               type="button"
               onClick={handleHome}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 0 ? "text-[#3D6B59]" : "text-[#6E6E73]"
+                activeTabIndex === 0 ? "text-[#D44D7A]" : "text-[#6E6E73]"
               }`}
             >
               <Home
@@ -406,25 +406,25 @@ export function MobileIosBottomNav({
             </button>
 
             <Link
-              href="/blog"
+              href="/shop"
               className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 1 ? "text-[#3D6B59]" : "text-[#6E6E73]"
+                activeTabIndex === 1 ? "text-[#D44D7A]" : "text-[#6E6E73]"
               }`}
             >
-              <BookOpen
+              <Store
                 className={`h-[20px] w-[20px] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                   activeTabIndex === 1 ? "-translate-y-0.5 scale-110" : ""
                 }`}
                 strokeWidth={activeTabIndex === 1 ? 2.3 : 1.8}
               />
-              <span>Patterns</span>
+              <span>Shop</span>
             </Link>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 2 ? "text-[#3D6B59]" : "text-[#6E6E73]"
+                activeTabIndex === 2 ? "text-[#D44D7A]" : "text-[#6E6E73]"
               }`}
             >
               <span
@@ -437,7 +437,7 @@ export function MobileIosBottomNav({
                   strokeWidth={activeTabIndex === 2 ? 2.3 : 1.8}
                 />
                 {itemCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#3D6B59] px-1 text-[9px] font-bold leading-none text-white shadow-sm">
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D44D7A] px-1 text-[9px] font-bold leading-none text-white shadow-sm">
                     {itemCount}
                   </span>
                 )}
@@ -449,7 +449,7 @@ export function MobileIosBottomNav({
               type="button"
               onClick={handleFavorites}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 3 ? "text-[#3D6B59]" : "text-[#6E6E73]"
+                activeTabIndex === 3 ? "text-[#D44D7A]" : "text-[#6E6E73]"
               }`}
             >
               <span
@@ -459,7 +459,7 @@ export function MobileIosBottomNav({
               >
                 <Heart
                   className={`h-[20px] w-[20px] ${
-                    onlyFavorites ? "fill-[#3D6B59] text-[#3D6B59]" : ""
+                    onlyFavorites ? "fill-[#D44D7A] text-[#D44D7A]" : ""
                   }`}
                   strokeWidth={activeTabIndex === 3 ? 2.3 : 1.8}
                 />
@@ -476,7 +476,7 @@ export function MobileIosBottomNav({
               <Link
                 href={accountHref}
                 className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                  activeTabIndex === 4 ? "text-[#3D6B59]" : "text-[#6E6E73]"
+                  activeTabIndex === 4 ? "text-[#D44D7A]" : "text-[#6E6E73]"
                 }`}
               >
                 <User
@@ -492,7 +492,7 @@ export function MobileIosBottomNav({
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
                 className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                  activeTabIndex === 4 ? "text-[#3D6B59]" : "text-[#6E6E73]"
+                  activeTabIndex === 4 ? "text-[#D44D7A]" : "text-[#6E6E73]"
                 }`}
               >
                 <User
@@ -556,22 +556,22 @@ export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
         <div className="flex flex-col items-start justify-between gap-4 pt-8 text-sm text-[#595959] sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
             <YarnCraftMark className="h-6 w-6" />
-            <span className="font-serif text-base font-bold text-[#1C211E]">
+            <span className="font-serif text-base font-bold text-[#241A1E]">
               {storeName.trim().toLowerCase() === "yarncraftco" ? (
                 <>
-                  YarnCraft<span className="text-[#3D6B59]">Co</span>
+                  YarnCraft<span className="text-[#D44D7A]">Co</span>
                 </>
               ) : (
-                <span className="text-[#3D6B59]">{storeName}</span>
+                <span className="text-[#D44D7A]">{storeName}</span>
               )}
             </span>
             <span className="text-[#757575]">· Copyright {new Date().getFullYear()} - Digital Downloads</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Link href="/" className="underline-offset-4 hover:text-[#222222] hover:underline">
-              Catalog
+            <Link href="/shop" className="underline-offset-4 hover:text-[#222222] hover:underline">
+              Shop
             </Link>
-            <Link href="/blog" className="underline-offset-4 hover:text-[#222222] hover:underline">
+            <Link href="/" className="underline-offset-4 hover:text-[#222222] hover:underline">
               Blog
             </Link>
             <Link href="/about" className="underline-offset-4 hover:text-[#222222] hover:underline">

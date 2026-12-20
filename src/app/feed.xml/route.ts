@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/config/site";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 function escapeXml(value: string): string {
   return value
@@ -20,31 +20,35 @@ function toAbsoluteUrl(src: string | null | undefined): string | null {
 
 export async function GET() {
   const [posts, products] = await Promise.all([
-    prisma.blogPost.findMany({
-      where: { isPublished: true },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      take: 30,
-      select: {
-        slug: true,
-        title: true,
-        excerpt: true,
-        coverImage: true,
-        publishedAt: true,
-        createdAt: true,
-      },
-    }),
-    prisma.product.findMany({
-      where: { isActive: true, deletedAt: null },
-      orderBy: { createdAt: "desc" },
-      take: 30,
-      select: {
-        slug: true,
-        title: true,
-        shortDescription: true,
-        images: true,
-        createdAt: true,
-      },
-    }),
+    prisma.blogPost
+      .findMany({
+        where: { isPublished: true },
+        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+        take: 30,
+        select: {
+          slug: true,
+          title: true,
+          excerpt: true,
+          coverImage: true,
+          publishedAt: true,
+          createdAt: true,
+        },
+      })
+      .catch(() => []),
+    prisma.product
+      .findMany({
+        where: { isActive: true, deletedAt: null },
+        orderBy: { createdAt: "desc" },
+        take: 30,
+        select: {
+          slug: true,
+          title: true,
+          shortDescription: true,
+          images: true,
+          createdAt: true,
+        },
+      })
+      .catch(() => []),
   ]);
 
   type FeedEntry = {

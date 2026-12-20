@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 72px",
-          background: "linear-gradient(135deg, #16221D 0%, #1F332B 58%, #2D4E41 100%)",
-          color: "#F6F4EF",
+          background: "linear-gradient(135deg, #24131B 0%, #3A1C2A 58%, #5E2640 100%)",
+          color: "#FDF9FA",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,15 +27,15 @@ export default function OpenGraphImage() {
               width: 68,
               height: 68,
               borderRadius: 18,
-              background: "linear-gradient(135deg, #3D6B59 0%, #234337 100%)",
+              background: "linear-gradient(135deg, #D44D7A 0%, #8C2449 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "2px dashed rgba(246, 244, 239, 0.45)",
+              border: "2px dashed rgba(253, 249, 250, 0.45)",
               fontSize: 30,
               fontWeight: 700,
               fontFamily: "Georgia, serif",
-              color: "#F6F4EF",
+              color: "#FDF9FA",
               letterSpacing: "-0.04em",
             }}
           >
@@ -46,7 +46,7 @@ export default function OpenGraphImage() {
               fontSize: 22,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "#9CC5B5",
+              color: "#F5A9C3",
               fontWeight: 600,
             }}
           >
@@ -76,14 +76,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(246, 244, 239, 0.16)",
+            borderTop: "1px solid rgba(253, 249, 250, 0.16)",
             paddingTop: 22,
             fontSize: 20,
             color: "#B4C6BE",
           }}
         >
           <span>Instant Download · Secure Checkout</span>
-          <span style={{ color: "#9CC5B5", fontWeight: 600 }}>yarncraftco.com</span>
+          <span style={{ color: "#F5A9C3", fontWeight: 600 }}>yarncraftco.com</span>
         </div>
       </div>
     ),

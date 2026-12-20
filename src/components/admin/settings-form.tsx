@@ -297,7 +297,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings | null }) {
           <CardTitle>Store Settings &amp; Whole-Shop Sale</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          <section className="space-y-4 rounded-xl border border-[#E6F0EC] bg-[#F3F8F5] p-4">
+          <section className="space-y-4 rounded-xl border border-[#FCE8EF] bg-[#FFF5F8] p-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h3 className="text-sm font-semibold text-[#222222]">Whole-Shop Sale Discount</h3>

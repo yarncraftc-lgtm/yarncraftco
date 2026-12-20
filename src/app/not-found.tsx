@@ -12,11 +12,11 @@ export default async function NotFound() {
       <EtsyHeader settings={settings} />
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-24">
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E6F0EC] shadow-sm">
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FCE8EF] shadow-sm">
           <YarnCraftMark className="h-10 w-10" />
         </div>
 
-        <p className="text-xs font-semibold tracking-widest text-[#3D6B59] uppercase">
+        <p className="text-xs font-semibold tracking-widest text-[#D44D7A] uppercase">
           Error 404 · Page Not Found
         </p>
         <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#1F1D1B] sm:text-4xl">
@@ -29,18 +29,18 @@ export default async function NotFound() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#3D6B59] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2E5445]"
+            href="/shop"
+            className="inline-flex items-center gap-2 rounded-full bg-[#D44D7A] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B53762]"
           >
             <Home className="h-4 w-4" />
-            <span>Browse All Patterns</span>
+            <span>Browse Pattern Shop</span>
           </Link>
           <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-[#D4CFC9] bg-white px-6 py-2.5 text-sm font-semibold text-[#1F1D1B] transition-colors hover:bg-[#F7F5F2]"
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4CFC9] bg-white px-6 py-2.5 text-sm font-semibold text-[#1F1D1B] transition-colors hover:bg-[#FDF9FA]"
           >
-            <BookOpen className="h-4 w-4 text-[#3D6B59]" />
-            <span>Read Free Guides</span>
+            <BookOpen className="h-4 w-4 text-[#D44D7A]" />
+            <span>Read Blog &amp; Guides</span>
           </Link>
           <Link
             href="/contact"
@@ -52,7 +52,7 @@ export default async function NotFound() {
         </div>
 
         <div className="mt-10 flex items-center gap-2 rounded-full bg-[#F7F5F2] px-4 py-2 text-xs text-[#595959]">
-          <Search className="h-3.5 w-3.5 text-[#3D6B59]" />
+          <Search className="h-3.5 w-3.5 text-[#D44D7A]" />
           <span>Tip: Use the search bar at the top to find any animal, plushie, or doll pattern.</span>
         </div>
       </main>

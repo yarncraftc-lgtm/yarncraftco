@@ -62,7 +62,7 @@ export async function POST(request: Request) {
 
   const html = `
     <div style="font-family: sans-serif; color: #1F1D1B; max-width: 600px; line-height: 1.6;">
-      <h2 style="color: #3D6B59;">New Contact Message — YarnCraftCo</h2>
+      <h2 style="color: #D44D7A;">New Contact Message — YarnCraftCo</h2>
       <p><strong>Topic:</strong> ${escapeHtml(topicLabel)}</p>
       <p><strong>From:</strong> ${escapeHtml(name)} (${escapeHtml(email)})</p>
       ${orderNumber ? `<p><strong>Order Number:</strong> ${escapeHtml(orderNumber)}</p>` : ""}

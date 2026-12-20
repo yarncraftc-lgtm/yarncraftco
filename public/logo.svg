@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none">
   <defs>
     <linearGradient id="yc-logo-bg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3D6B59" />
-      <stop offset="100%" stop-color="#234337" />
+      <stop offset="0%" stop-color="#D44D7A" />
+      <stop offset="100%" stop-color="#8C2449" />
     </linearGradient>
   </defs>
   <g transform="translate(2, 2)">
@@ -13,34 +13,34 @@
       width="37"
       height="37"
       rx="9"
-      stroke="#F6F4EF"
+      stroke="#FDF9FA"
       stroke-opacity="0.32"
       stroke-width="1.1"
       stroke-dasharray="2.8 2.8"
     />
-    <circle cx="21.5" cy="22.5" r="10.1" stroke="#F6F4EF" stroke-width="2.3" />
+    <circle cx="21.5" cy="22.5" r="10.1" stroke="#FDF9FA" stroke-width="2.3" />
     <path
       d="M13.4 18.1C17 16.3 25.1 16.7 30.4 20.5"
-      stroke="#F6F4EF"
+      stroke="#FDF9FA"
       stroke-width="1.9"
       stroke-linecap="round"
     />
     <path
       d="M11.9 24C16.7 22 24.6 22.7 30.9 26.5"
-      stroke="#E6F0EC"
+      stroke="#FCE8EF"
       stroke-width="1.8"
       stroke-linecap="round"
       stroke-opacity="0.92"
     />
     <path
       d="M32.6 11.7L15.4 28.8"
-      stroke="#F6F4EF"
+      stroke="#FDF9FA"
       stroke-width="1.8"
       stroke-linecap="round"
     />
     <path
       d="M32.6 11.7C33.9 10.3 35.3 11.2 34.4 12.9"
-      stroke="#F6F4EF"
+      stroke="#FDF9FA"
       stroke-width="1.8"
       stroke-linecap="round"
     />
@@ -53,6 +53,6 @@
     font-weight="700"
     letter-spacing="-0.5"
   >
-    <tspan fill="#1C211E">YarnCraft</tspan><tspan fill="#3D6B59">Co</tspan>
+    <tspan fill="#241A1E">YarnCraft</tspan><tspan fill="#D44D7A">Co</tspan>
   </text>
 </svg>

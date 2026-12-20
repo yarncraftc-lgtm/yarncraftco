@@ -159,7 +159,7 @@ export function BlogArticleRenderer({
         return (
           <div
             key={`md-${index}`}
-            className="prose prose-base max-w-none break-words text-[#222222] prose-headings:font-serif prose-headings:text-[#111827] prose-a:font-medium prose-a:text-[#3D6B59] prose-a:underline [&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:overflow-x-auto [&_table]:border [&_table]:border-[#D1D5DB] [&_td]:border [&_td]:border-[#D1D5DB] [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-[#D1D5DB] [&_th]:bg-[#F9FAFB] [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold"
+            className="prose prose-base max-w-none break-words text-[#222222] prose-headings:font-serif prose-headings:text-[#111827] prose-a:font-medium prose-a:text-[#D44D7A] prose-a:underline [&_table]:my-6 [&_table]:w-full [&_table]:border-collapse [&_table]:overflow-x-auto [&_table]:border [&_table]:border-[#D1D5DB] [&_td]:border [&_td]:border-[#D1D5DB] [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-[#D1D5DB] [&_th]:bg-[#F9FAFB] [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold"
           >
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}

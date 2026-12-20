@@ -48,11 +48,11 @@ export function EtsyProductCard({
 
   return (
     <article
-      className={`group flex flex-col ${
+      className={`group flex flex-col rounded-xl border border-[#F2DCE4] bg-white p-2.5 shadow-2xs transition-shadow hover:shadow-md ${
         priority ? "" : "[content-visibility:auto] [contain-intrinsic-size:auto_280px]"
       }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md border border-[#E5E7EB] bg-[#F7F5F2]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#FCE8EF]/40">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           <Image
             src={cardImageSrc}
@@ -61,7 +61,7 @@ export function EtsyProductCard({
             priority={priority}
             fetchPriority={priority ? "high" : "auto"}
             sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 24vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 
@@ -78,16 +78,16 @@ export function EtsyProductCard({
               : `Save ${product.title} to favorites`
           }
           aria-pressed={isFavorite}
-          className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-md bg-white/95 text-[#222222] shadow-sm transition-colors hover:bg-white"
+          className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[#241A1E] shadow-sm transition-colors hover:bg-[#FFF5F8]"
         >
-          <Heart className={`h-3.5 w-3.5 ${isFavorite ? "fill-[#3D6B59] text-[#3D6B59]" : ""}`} />
+          <Heart className={`h-3.5 w-3.5 ${isFavorite ? "fill-[#D44D7A] text-[#D44D7A]" : ""}`} />
         </button>
       </div>
 
-      <div className="mt-2 flex flex-1 flex-col space-y-1">
+      <div className="mt-2.5 flex flex-1 flex-col space-y-1 px-0.5">
         <Link
           href={`/products/${product.slug}`}
-          className="line-clamp-2 text-[13px] font-medium leading-snug text-[#222222] hover:underline sm:text-sm"
+          className="line-clamp-2 text-[13px] font-medium leading-snug text-[#241A1E] transition-colors group-hover:text-[#D44D7A] sm:text-sm"
         >
           {product.title}
         </Link>
@@ -95,14 +95,14 @@ export function EtsyProductCard({
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#595959]">
           <span className="truncate">{storeName}</span>
           {ratingSummary && ratingSummary.count > 0 && (
-            <span className="inline-flex items-center gap-0.5 font-medium text-[#222222]">
-              <Star className="h-3 w-3 fill-[#222222] text-[#222222]" />
+            <span className="inline-flex items-center gap-0.5 font-medium text-[#241A1E]">
+              <Star className="h-3 w-3 fill-[#D44D7A] text-[#D44D7A]" />
               {ratingSummary.avg.toFixed(1)}
               <span className="font-normal text-[#595959]">({ratingSummary.count})</span>
             </span>
           )}
           {product.viewCount > 0 && (
-            <span className="font-medium text-[#15803D]">
+            <span className="font-medium text-[#8C2449]">
               {product.viewCount.toLocaleString("en-US")}{" "}
               {product.viewCount === 1 ? "view" : "views"}
             </span>
@@ -110,7 +110,7 @@ export function EtsyProductCard({
         </div>
 
         <div className="flex flex-wrap items-baseline gap-1.5 pt-0.5">
-          <span className="text-sm font-bold text-[#222222] sm:text-base">
+          <span className="text-sm font-bold text-[#241A1E] sm:text-base">
             {formatIDR(effectivePriceIDR)}
           </span>
           {discountPercent && (
@@ -118,7 +118,7 @@ export function EtsyProductCard({
               <span className="text-[11px] text-[#757575] line-through">
                 {formatIDR(originalPriceIDR)}
               </span>
-              <span className="text-[11px] font-semibold text-[#15803D]">
+              <span className="rounded-full bg-[#FCE8EF] px-1.5 py-0.5 text-[10px] font-semibold text-[#8C2449]">
                 {discountPercent}% off
               </span>
             </>
@@ -126,13 +126,13 @@ export function EtsyProductCard({
         </div>
 
         {(onQuickView || onAddToCart) && (
-          <div className="mt-auto flex items-center gap-1.5 pt-2">
+          <div className="mt-auto flex items-center gap-1.5 pt-2.5">
             {onAddToCart && (
               <button
                 type="button"
                 onClick={() => onAddToCart(product)}
                 aria-label={`Add ${product.title} to cart`}
-                className="inline-flex h-8 w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-[#222222] px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#3a3a3a] active:scale-[0.98]"
+                className="inline-flex h-8 w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#D44D7A] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#B53762] active:scale-[0.98]"
               >
                 <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">Add to cart</span>
@@ -142,7 +142,7 @@ export function EtsyProductCard({
               <button
                 type="button"
                 onClick={() => onQuickView(product)}
-                className="hidden h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-[#D4D4D4] bg-white px-2.5 text-xs font-medium text-[#222222] transition-colors hover:border-[#222222] sm:inline-flex"
+                className="hidden h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#F2DCE4] bg-white px-3 text-xs font-medium text-[#8C2449] transition-colors hover:border-[#D44D7A] hover:bg-[#FFF5F8] sm:inline-flex"
               >
                 Quick view
               </button>

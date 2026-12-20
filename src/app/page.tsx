@@ -1,46 +1,36 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ShoppingBag, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import type { PublicProduct } from "@/lib/serializers";
 import { getCachedPublicSettings } from "@/lib/settings-cache";
-import { isShopSaleActive } from "@/lib/pricing";
-import { Storefront } from "@/components/storefront/storefront";
 import { siteConfig } from "@/config/site";
-import type { ProductRatingSummary } from "@/components/storefront/product-card";
+import {
+  EtsyFooter,
+  EtsyHeader,
+  MobileIosBottomNav,
+} from "@/components/storefront/storefront-chrome";
 
 export const revalidate = 60;
 
-function parseStringArray(raw: string): string[] {
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
-  } catch {
-    return [];
-  }
+function toAbsoluteUrl(src: string): string {
+  if (src.startsWith("http://") || src.startsWith("https://")) return src;
+  return `${siteConfig.url}${src.startsWith("/") ? "" : "/"}${src}`;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [settings, productCount] = await Promise.all([
-    getCachedPublicSettings().catch(() => null),
-    prisma.product.count({ where: { isActive: true, deletedAt: null } }).catch(() => 0),
-  ]);
-
+  const settings = await getCachedPublicSettings().catch(() => null);
   const storeName = settings?.storeName || siteConfig.name;
-  const saleActive = isShopSaleActive(settings?.shopSale);
-
-  const saleSuffix =
-    saleActive && settings?.shopSale?.percent
-      ? ` — ${settings.shopSale.percent}% Off Storewide Sale`
-      : "";
-  const description = `Explore ${productCount > 0 ? `${productCount}+ ` : ""}curated digital downloads, crochet patterns, templates, and creative kits at ${storeName}${saleSuffix}. Instant access right after checkout.`;
+  const description = `Explore free crochet patterns, amigurumi tutorials, step-by-step craft guides, and digital patterns at ${storeName}.`;
 
   return {
     title: {
-      absolute: `${storeName} — Instant Digital Crochet Patterns${saleSuffix}`,
+      absolute: `${storeName} — Crochet Blog, Free Patterns & Pattern Shop`,
     },
     description,
     alternates: { canonical: "/" },
     openGraph: {
-      title: `${storeName} — Instant Digital Downloads${saleSuffix}`,
+      title: `${storeName} — Crochet Blog, Free Patterns & Pattern Shop`,
       description,
       url: siteConfig.url,
       siteName: storeName,
@@ -49,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${storeName} — Instant Digital Downloads${saleSuffix}`,
+      title: `${storeName} — Crochet Blog, Free Patterns & Pattern Shop`,
       description,
       images: [siteConfig.ogImage],
     },
@@ -57,65 +47,29 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [productRecords, settings, reviewGroups] = await Promise.all([
-    prisma.product.findMany({
-      where: { isActive: true, deletedAt: null },
-      orderBy: { createdAt: "desc" },
-      take: 200,
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        shortDescription: true,
-        priceIDR: true,
-        salePriceIDR: true,
-        images: true,
-        isActive: true,
-        viewCount: true,
-        tags: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    }),
-    getCachedPublicSettings(),
-    prisma.review.groupBy({
-      by: ["productId"],
-      where: { isApproved: true },
-      _avg: { rating: true },
-      _count: { _all: true },
-    }),
+  const [posts, settings, productCount] = await Promise.all([
+    prisma.blogPost
+      .findMany({
+        where: { isPublished: true },
+        take: 100,
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          excerpt: true,
+          coverImage: true,
+          publishedAt: true,
+          createdAt: true,
+          product: { select: { title: true, slug: true } },
+        },
+        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      })
+      .catch(() => []),
+    getCachedPublicSettings().catch(() => null),
+    prisma.product.count({ where: { isActive: true, deletedAt: null } }).catch(() => 0),
   ]);
 
-  const products: PublicProduct[] = productRecords.map((record) => {
-    const allImages = parseStringArray(record.images);
-    return {
-      id: record.id,
-      slug: record.slug,
-      title: record.title,
-      shortDescription: record.shortDescription,
-      description: "",
-      priceIDR: record.priceIDR,
-      salePriceIDR: record.salePriceIDR,
-      images: allImages.slice(0, 1),
-      seoTitle: null,
-      seoDescription: null,
-      isActive: record.isActive,
-      viewCount: record.viewCount,
-      tags: parseStringArray(record.tags),
-      createdAt: record.createdAt,
-      updatedAt: record.updatedAt,
-    };
-  });
-
-  const ratingsByProductId: Record<string, ProductRatingSummary> = {};
-  for (const group of reviewGroups) {
-    if (group._count._all > 0 && group._avg.rating !== null) {
-      ratingsByProductId[group.productId] = {
-        avg: group._avg.rating,
-        count: group._count._all,
-      };
-    }
-  }
+  const storeName = settings?.storeName ?? siteConfig.name;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -123,63 +77,165 @@ export default async function HomePage() {
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
-        name: settings?.storeName ?? siteConfig.name,
+        name: storeName,
         url: siteConfig.url,
         description: siteConfig.description,
         potentialAction: {
           "@type": "SearchAction",
-          target: `${siteConfig.url}/?q={search_term_string}`,
+          target: `${siteConfig.url}/shop?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
       {
-        "@type": "OnlineStore",
-        "@id": `${siteConfig.url}/#organization`,
-        name: settings?.storeName ?? siteConfig.name,
+        "@type": "CollectionPage",
+        name: `${storeName} — Crochet Blog & Free Patterns`,
+        description: `Free crochet patterns, tutorials, and creative guides by ${storeName}.`,
         url: siteConfig.url,
-        description: siteConfig.description,
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteConfig.url}/apple-icon`,
-          width: 180,
-          height: 180,
-        },
-        ...(settings?.contactEmail ? { email: settings.contactEmail } : {}),
       },
       {
         "@type": "ItemList",
-        name: `${settings?.storeName ?? siteConfig.name} Digital Pattern Catalog`,
-        numberOfItems: products.length,
-        itemListElement: products.slice(0, 50).map((product, index) => {
-          const img = product.images[0];
-          const absImg = img
-            ? img.startsWith("http")
-              ? img
-              : `${siteConfig.url}${img.startsWith("/") ? "" : "/"}${img}`
-            : undefined;
-          return {
-            "@type": "ListItem",
-            position: index + 1,
-            url: `${siteConfig.url}/products/${product.slug}`,
-            name: product.title,
-            ...(absImg ? { image: absImg } : {}),
-          };
-        }),
+        itemListElement: posts.map((post, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          url: `${siteConfig.url}/blog/${post.slug}`,
+          name: post.title,
+          ...(post.coverImage ? { image: toAbsoluteUrl(post.coverImage) } : {}),
+        })),
       },
     ],
   };
 
   return (
-    <>
+    <div className="min-h-screen overflow-x-hidden bg-[#FDF9FA] text-[#241A1E]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Storefront
-        products={products}
-        settings={settings}
-        ratingsByProductId={ratingsByProductId}
-      />
-    </>
+
+      <EtsyHeader settings={settings} />
+
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        {/* Editorial Hero + Shop CTA */}
+        <section className="mb-10 rounded-2xl border border-[#F4CAD9] bg-gradient-to-br from-[#FFF5F8] via-white to-[#FCE8EF]/70 p-6 shadow-xs sm:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE8EF] px-3 py-1 text-xs font-semibold text-[#8C2449]">
+                <Sparkles className="h-3.5 w-3.5 text-[#D44D7A]" />
+                <span>{storeName} Journal &amp; Free Patterns</span>
+              </span>
+              <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#241A1E] sm:text-4xl">
+                Crochet Stories, Tutorials &amp; Free Guides
+              </h1>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#595959] sm:text-base">
+                Browse all our step-by-step amigurumi guides, yarn tips, and crochet inspiration —
+                or jump straight into the pattern shop for instant-download PDFs.
+              </p>
+            </div>
+            <Link
+              href="/shop"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#D44D7A] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#B53762] hover:shadow"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>Visit Pattern Shop{productCount > 0 ? ` (${productCount})` : ""}</span>
+            </Link>
+          </div>
+        </section>
+
+        <div className="mb-6 flex items-center justify-between border-b border-[#F2DCE4] pb-3">
+          <h2 className="font-serif text-xl font-semibold text-[#241A1E] sm:text-2xl">
+            All Blog Posts
+          </h2>
+          <span className="text-xs font-medium text-[#6B7280]">
+            {posts.length} {posts.length === 1 ? "article" : "articles"}
+          </span>
+        </div>
+
+        {posts.length === 0 ? (
+          <div className="rounded-xl border border-[#F2DCE4] bg-white px-6 py-14 text-center">
+            <p className="text-base font-medium text-[#241A1E]">No blog posts published yet.</p>
+            <p className="mt-1 text-sm text-[#595959]">
+              Check back soon for new crochet guides, or explore our digital patterns in the shop.
+            </p>
+            <Link
+              href="/shop"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D44D7A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B53762]"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span>Browse Shop</span>
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, index) => (
+              <article
+                key={post.id}
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#F2DCE4] bg-white shadow-2xs transition-shadow hover:shadow-md"
+              >
+                {post.coverImage && (
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-[#FCE8EF]/40"
+                  >
+                    <Image
+                      src={post.coverImage}
+                      alt={`${post.title} — ${storeName}`}
+                      title={post.title}
+                      fill
+                      priority={index < 3}
+                      fetchPriority={index < 3 ? "high" : "auto"}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
+                    <span className="font-medium text-[#374151]">By Muhammad Tanveer Yaseen</span>
+                    <span>·</span>
+                    <time dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>
+                      {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </time>
+                  </div>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="mt-1.5 font-serif text-lg font-semibold leading-snug text-[#241A1E] transition-colors group-hover:text-[#D44D7A]"
+                  >
+                    {post.title}
+                  </Link>
+                  {post.excerpt && (
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#595959]">
+                      {post.excerpt}
+                    </p>
+                  )}
+                  <div className="mt-auto flex flex-col gap-2 pt-4">
+                    {post.product && (
+                      <Link
+                        href={`/products/${post.product.slug}`}
+                        className="text-xs font-medium text-[#D44D7A] hover:underline"
+                      >
+                        Related pattern: {post.product.title}
+                      </Link>
+                    )}
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center text-xs font-semibold text-[#8C2449] hover:text-[#D44D7A] hover:underline"
+                    >
+                      Read article
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </main>
+
+      <EtsyFooter settings={settings} />
+      <MobileIosBottomNav />
+    </div>
   );
 }

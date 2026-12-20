@@ -133,7 +133,7 @@ export function CheckoutSheet({
               className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                 currentStep > 1
                   ? "bg-[#15803D] text-white"
-                  : "bg-[#3D6B59] text-white"
+                  : "bg-[#D44D7A] text-white"
               }`}
             >
               {currentStep > 1 ? <Check className="h-3 w-3" /> : "1"}
@@ -142,12 +142,12 @@ export function CheckoutSheet({
               Details
             </span>
           </div>
-          <div className={`h-[2px] flex-1 rounded-full ${currentStep >= 2 ? "bg-[#3D6B59]" : "bg-[#EAEAEA]"}`} />
+          <div className={`h-[2px] flex-1 rounded-full ${currentStep >= 2 ? "bg-[#D44D7A]" : "bg-[#EAEAEA]"}`} />
           <div className="flex items-center gap-1.5">
             <span
               className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                 currentStep === 2
-                  ? "bg-[#3D6B59] text-white"
+                  ? "bg-[#D44D7A] text-white"
                   : "bg-[#EAEAEA] text-[#757575]"
               }`}
             >
@@ -302,7 +302,7 @@ export function CheckoutSheet({
                   <span>Encrypted checkout</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Zap className="h-3.5 w-3.5 text-[#3D6B59]" />
+                  <Zap className="h-3.5 w-3.5 text-[#D44D7A]" />
                   <span>Instant download</span>
                 </span>
               </div>

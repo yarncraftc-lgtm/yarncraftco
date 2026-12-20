@@ -65,7 +65,7 @@ export function CookieConsentBanner() {
       className="fixed right-4 bottom-20 left-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E5E3DD] bg-white/98 p-4 shadow-2xl backdrop-blur sm:p-5 md:bottom-5"
     >
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E6F0EC] text-[#3D6B59]">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FCE8EF] text-[#D44D7A]">
           <Cookie className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1 space-y-3">
@@ -77,14 +77,14 @@ export function CookieConsentBanner() {
                 Google AdSense advertising cookies to keep our free crochet guides online. Read our{" "}
                 <Link
                   href="/cookie-policy"
-                  className="font-medium text-[#3D6B59] underline underline-offset-2 hover:text-[#2E5445]"
+                  className="font-medium text-[#D44D7A] underline underline-offset-2 hover:text-[#B53762]"
                 >
                   Cookie Policy
                 </Link>{" "}
                 and{" "}
                 <Link
                   href="/privacy-policy"
-                  className="font-medium text-[#3D6B59] underline underline-offset-2 hover:text-[#2E5445]"
+                  className="font-medium text-[#D44D7A] underline underline-offset-2 hover:text-[#B53762]"
                 >
                   Privacy Policy
                 </Link>
@@ -104,7 +104,7 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => saveChoice("accepted")}
-              className="rounded-full bg-[#3D6B59] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2E5445]"
+              className="rounded-full bg-[#D44D7A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B53762]"
             >
               Accept All
             </button>

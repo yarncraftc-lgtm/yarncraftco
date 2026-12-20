@@ -64,22 +64,24 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogIndexPage() {
   const [posts, settings] = await Promise.all([
-    prisma.blogPost.findMany({
-      where: { isPublished: true },
-      take: 100,
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        excerpt: true,
-        coverImage: true,
-        publishedAt: true,
-        createdAt: true,
-        product: { select: { title: true, slug: true } },
-      },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-    }),
-    getCachedPublicSettings(),
+    prisma.blogPost
+      .findMany({
+        where: { isPublished: true },
+        take: 100,
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          excerpt: true,
+          coverImage: true,
+          publishedAt: true,
+          createdAt: true,
+          product: { select: { title: true, slug: true } },
+        },
+        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+      })
+      .catch(() => []),
+    getCachedPublicSettings().catch(() => null),
   ]);
 
   const storeName = settings?.storeName ?? siteConfig.name;
@@ -195,7 +197,7 @@ export default async function BlogIndexPage() {
                   {post.product && (
                     <Link
                       href={`/products/${post.product.slug}`}
-                      className="mt-2.5 text-xs font-medium text-[#3D6B59] hover:underline"
+                      className="mt-2.5 text-xs font-medium text-[#D44D7A] hover:underline"
                     >
                       Related pattern: {post.product.title}
                     </Link>
