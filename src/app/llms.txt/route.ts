@@ -1,22 +1,26 @@
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/config/site";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const [products, posts] = await Promise.all([
-    prisma.product.findMany({
-      where: { isActive: true, deletedAt: null },
-      orderBy: { createdAt: "desc" },
-      take: 100,
-      select: { slug: true, title: true, shortDescription: true, priceIDR: true, salePriceIDR: true },
-    }),
-    prisma.blogPost.findMany({
-      where: { isPublished: true },
-      orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
-      take: 50,
-      select: { slug: true, title: true, excerpt: true },
-    }),
+    prisma.product
+      .findMany({
+        where: { isActive: true, deletedAt: null },
+        orderBy: { createdAt: "desc" },
+        take: 100,
+        select: { slug: true, title: true, shortDescription: true, priceIDR: true, salePriceIDR: true },
+      })
+      .catch(() => []),
+    prisma.blogPost
+      .findMany({
+        where: { isPublished: true },
+        orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
+        take: 50,
+        select: { slug: true, title: true, excerpt: true },
+      })
+      .catch(() => []),
   ]);
 
   const lines: string[] = [
@@ -25,12 +29,13 @@ export async function GET() {
     `> ${siteConfig.description}`,
     "",
     `- Website: ${siteConfig.url}`,
+    `- Shop: ${siteConfig.url}/shop`,
     `- Sitemap: ${siteConfig.url}/sitemap.xml`,
     `- RSS Feed: ${siteConfig.url}/feed.xml`,
     "",
     "## Store Pages",
-    `- [Catalog](${siteConfig.url}/): Browse all instant-download digital patterns and templates`,
-    `- [Free Patterns & Blog](${siteConfig.url}/blog): Free crochet guides, tutorials, and pattern inspiration`,
+    `- [Blog & Free Patterns](${siteConfig.url}/): Free crochet guides, tutorials, and pattern inspiration`,
+    `- [Pattern Shop](${siteConfig.url}/shop): Browse all instant-download digital patterns and templates`,
     `- [About](${siteConfig.url}/about): About ${siteConfig.name}`,
     `- [Contact](${siteConfig.url}/contact): Order support and inquiries`,
     `- [Refund Policy](${siteConfig.url}/refund-policy): Instant digital download delivery and refund policy`,
