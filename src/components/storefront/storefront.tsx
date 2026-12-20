@@ -63,7 +63,7 @@ export function Storefront({
   } = useCart();
 
   const activeGateway = settings?.activeGateway ?? "manual-qris";
-  const storeName = settings?.storeName ?? "SewVelvet";
+  const storeName = settings?.storeName ?? "YarnCraftCo";
 
   useEffect(() => {
     setActiveGateway(activeGateway);

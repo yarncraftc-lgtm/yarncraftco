@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
   const { name, email, topic, orderNumber, message } = parsed.data;
   const settings = await getCachedPublicSettings().catch(() => null);
-  const toEmail = settings?.contactEmail || "official@sewvelvet.com";
+  const toEmail = settings?.contactEmail || "hello@yarncraftco.com";
   const topicLabel = TOPIC_LABELS[topic] ?? "General Inquiry";
 
   // Persist inquiry in AdminAuditLog so messages are never lost even if SMTP is unconfigured
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
 
   const html = `
     <div style="font-family: sans-serif; color: #1F1D1B; max-width: 600px; line-height: 1.6;">
-      <h2 style="color: #C2593F;">New Contact Message — SewVelvet</h2>
+      <h2 style="color: #3D6B59;">New Contact Message — YarnCraftCo</h2>
       <p><strong>Topic:</strong> ${escapeHtml(topicLabel)}</p>
       <p><strong>From:</strong> ${escapeHtml(name)} (${escapeHtml(email)})</p>
       ${orderNumber ? `<p><strong>Order Number:</strong> ${escapeHtml(orderNumber)}</p>` : ""}
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
         from: toEmail,
         to: toEmail,
         replyTo: email,
-        subject: `[SewVelvet Contact] ${topicLabel} from ${name}`,
+        subject: `[YarnCraftCo Contact] ${topicLabel} from ${name}`,
         html,
       });
     } else if (process.env.SMTP_URL) {
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
         from: toEmail,
         to: toEmail,
         replyTo: email,
-        subject: `[SewVelvet Contact] ${topicLabel} from ${name}`,
+        subject: `[YarnCraftCo Contact] ${topicLabel} from ${name}`,
         html,
       });
     }

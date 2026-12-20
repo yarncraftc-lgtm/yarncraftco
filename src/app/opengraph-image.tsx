@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 72px",
-          background: "linear-gradient(135deg, #1F1D1B 0%, #2C2724 58%, #4A2920 100%)",
-          color: "#F7F5F2",
+          background: "linear-gradient(135deg, #16221D 0%, #1F332B 58%, #2D4E41 100%)",
+          color: "#F6F4EF",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,30 +27,30 @@ export default function OpenGraphImage() {
               width: 68,
               height: 68,
               borderRadius: 18,
-              background: "linear-gradient(135deg, #C2593F 0%, #8A3724 100%)",
+              background: "linear-gradient(135deg, #3D6B59 0%, #234337 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "2px dashed rgba(247, 245, 242, 0.45)",
+              border: "2px dashed rgba(246, 244, 239, 0.45)",
               fontSize: 30,
               fontWeight: 700,
               fontFamily: "Georgia, serif",
-              color: "#F7F5F2",
+              color: "#F6F4EF",
               letterSpacing: "-0.04em",
             }}
           >
-            SV
+            YC
           </div>
           <div
             style={{
               fontSize: 22,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "#E39B84",
+              color: "#9CC5B5",
               fontWeight: 600,
             }}
           >
-            Digital Patterns &amp; Creative Assets
+            Crochet Patterns &amp; Yarn Craft Guides
           </div>
         </div>
 
@@ -66,7 +66,7 @@ export default function OpenGraphImage() {
           >
             {siteConfig.name}
           </div>
-          <div style={{ fontSize: 28, color: "#DDD6CE", maxWidth: 920, lineHeight: 1.45 }}>
+          <div style={{ fontSize: 28, color: "#D4DFDA", maxWidth: 920, lineHeight: 1.45 }}>
             {siteConfig.description}
           </div>
         </div>
@@ -76,14 +76,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(247, 245, 242, 0.16)",
+            borderTop: "1px solid rgba(246, 244, 239, 0.16)",
             paddingTop: 22,
             fontSize: 20,
-            color: "#C4B9B0",
+            color: "#B4C6BE",
           }}
         >
           <span>Instant Download · Secure Checkout</span>
-          <span style={{ color: "#E39B84", fontWeight: 600 }}>sewvelvet.com</span>
+          <span style={{ color: "#9CC5B5", fontWeight: 600 }}>yarncraftco.com</span>
         </div>
       </div>
     ),

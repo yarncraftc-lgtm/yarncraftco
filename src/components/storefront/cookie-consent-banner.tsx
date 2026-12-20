@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Cookie, X } from "lucide-react";
 
-const CONSENT_STORAGE_KEY = "sewvelvet:cookie-consent";
-const CONSENT_EVENT = "sewvelvet:open-cookie-banner";
+const CONSENT_STORAGE_KEY = "yarncraftco:cookie-consent";
+const CONSENT_EVENT = "yarncraftco:open-cookie-banner";
 
 type ConsentChoice = "accepted" | "essential";
 
@@ -42,7 +42,7 @@ export function CookieConsentBanner() {
   const saveChoice = (choice: ConsentChoice) => {
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
-      document.cookie = `sewvelvet_consent=${choice}; path=/; max-age=31536000; SameSite=Lax`;
+      document.cookie = `yarncraftco_consent=${choice}; path=/; max-age=31536000; SameSite=Lax`;
       const win = window as unknown as { gtag?: (...args: unknown[]) => void };
       if (typeof win.gtag === "function") {
         win.gtag("consent", "update", {
@@ -65,7 +65,7 @@ export function CookieConsentBanner() {
       className="fixed right-4 bottom-20 left-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E5E3DD] bg-white/98 p-4 shadow-2xl backdrop-blur sm:p-5 md:bottom-5"
     >
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5E8E2] text-[#C2593F]">
+        <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E6F0EC] text-[#3D6B59]">
           <Cookie className="h-4 w-4" />
         </div>
         <div className="min-w-0 flex-1 space-y-3">
@@ -73,18 +73,18 @@ export function CookieConsentBanner() {
             <div>
               <p className="text-sm font-semibold text-[#1F1D1B]">We value your privacy</p>
               <p className="mt-1 text-xs leading-relaxed text-[#595959]">
-                SewVelvet uses essential cookies for your cart and account, plus analytics and
+                YarnCraftCo uses essential cookies for your cart and account, plus analytics and
                 Google AdSense advertising cookies to keep our free crochet guides online. Read our{" "}
                 <Link
                   href="/cookie-policy"
-                  className="font-medium text-[#C2593F] underline underline-offset-2 hover:text-[#A34630]"
+                  className="font-medium text-[#3D6B59] underline underline-offset-2 hover:text-[#2E5445]"
                 >
                   Cookie Policy
                 </Link>{" "}
                 and{" "}
                 <Link
                   href="/privacy-policy"
-                  className="font-medium text-[#C2593F] underline underline-offset-2 hover:text-[#A34630]"
+                  className="font-medium text-[#3D6B59] underline underline-offset-2 hover:text-[#2E5445]"
                 >
                   Privacy Policy
                 </Link>
@@ -104,7 +104,7 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => saveChoice("accepted")}
-              className="rounded-full bg-[#C2593F] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#A34630]"
+              className="rounded-full bg-[#3D6B59] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2E5445]"
             >
               Accept All
             </button>

@@ -17,7 +17,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #C2593F 0%, #8A3724 100%)",
+          background: "linear-gradient(135deg, #3D6B59 0%, #234337 100%)",
           borderRadius: 17,
           padding: 4,
         }}
@@ -29,16 +29,16 @@ export default function Icon() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            border: "1.5px dashed rgba(247, 245, 242, 0.4)",
+            border: "1.5px dashed rgba(246, 244, 239, 0.4)",
             borderRadius: 13,
-            color: "#F7F5F2",
+            color: "#F6F4EF",
             fontSize: 28,
             fontWeight: 700,
             fontFamily: "Georgia, serif",
             letterSpacing: "-0.05em",
           }}
         >
-          SV
+          YC
         </div>
       </div>
     ),

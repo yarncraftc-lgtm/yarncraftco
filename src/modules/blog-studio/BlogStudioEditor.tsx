@@ -68,7 +68,7 @@ function BlogStudioWorkspace({
   posts,
   products,
   initialProductId,
-  storeName = "SewVelvet",
+  storeName = "YarnCraftCo",
 }: BlogStudioEditorProps) {
   const router = useRouter();
   const richEditorRef = useRef<TiptapRichEditorHandle | null>(null);
@@ -688,7 +688,7 @@ function BlogStudioWorkspace({
               {/* Live SERP Preview */}
               <div className="rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] p-3.5 text-left">
                 <p className="truncate text-[11px] text-[#4B5563]">
-                  sewvelvet.com › blog › {slug || "your-slug"}
+                  yarncraftco.com › blog › {slug || "your-slug"}
                 </p>
                 <p className="mt-0.5 line-clamp-1 text-sm font-medium text-[#1A0DAB]">
                   {seoTitle || title || "Your Article Title"} | {storeName}

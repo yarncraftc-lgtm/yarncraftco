@@ -84,7 +84,7 @@ export const TiptapRichEditor = forwardRef<TiptapRichEditorHandle, TiptapRichEdi
         LinkExtension.configure({
           openOnClick: false,
           HTMLAttributes: {
-            class: "text-[#C2593F] underline font-medium",
+            class: "text-[#3D6B59] underline font-medium",
           },
         }),
         ImageExtension.configure({

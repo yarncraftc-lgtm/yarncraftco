@@ -7,12 +7,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Read the SewVelvet Privacy Policy covering personal data, cookies, Google AdSense advertising, and payment processing.",
+    "Read the YarnCraftCo Privacy Policy covering personal data, cookies, Google AdSense advertising, and payment processing.",
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
     title: `Privacy Policy | ${siteConfig.name}`,
     description:
-      "Read the SewVelvet Privacy Policy covering personal data, cookies, Google AdSense advertising, and payment processing.",
+      "Read the YarnCraftCo Privacy Policy covering personal data, cookies, Google AdSense advertising, and payment processing.",
     url: `${siteConfig.url}/privacy-policy`,
   },
 };
@@ -21,12 +21,12 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      subtitle="How SewVelvet collects, uses, and protects your information."
+      subtitle="How YarnCraftCo collects, uses, and protects your information."
       lastUpdated="December 2026"
     >
       <p>
-        At <strong>SewVelvet</strong> (accessible from{" "}
-        <a href="https://www.sewvelvet.com">https://www.sewvelvet.com</a>), protecting the privacy of
+        At <strong>YarnCraftCo</strong> (accessible from{" "}
+        <a href="https://www.yarncraftco.com">https://www.yarncraftco.com</a>), protecting the privacy of
         our visitors and customers is a top priority. This Privacy Policy explains what information
         we collect, how we use it, and your rights regarding your personal data.
       </p>
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>2. Cookies &amp; Web Beacons</h2>
       <p>
-        SewVelvet uses cookies to maintain your shopping cart, keep you signed in, remember your
+        YarnCraftCo uses cookies to maintain your shopping cart, keep you signed in, remember your
         preferences, and understand how visitors interact with our content. You can disable cookies
         through your individual browser settings at any time.
       </p>
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>
           Google&apos;s use of advertising cookies enables it and its partners to serve ads to users
-          based on their visits to SewVelvet and other sites across the web.
+          based on their visits to YarnCraftCo and other sites across the web.
         </li>
         <li>
           You may opt out of personalized advertising at any time by visiting{" "}
@@ -101,13 +101,13 @@ export default function PrivacyPolicyPage() {
       <h2>5. Your Privacy Rights (GDPR &amp; CCPA)</h2>
       <p>
         Depending on your location, you have the right to request access to, correction of, or
-        deletion of your personal data held by SewVelvet. To exercise any of these rights, please
-        email us at <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a>.
+        deletion of your personal data held by YarnCraftCo. To exercise any of these rights, please
+        email us at <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a>.
       </p>
 
       <h2>6. Children&apos;s Privacy</h2>
       <p>
-        SewVelvet does not knowingly collect personally identifiable information from children
+        YarnCraftCo does not knowingly collect personally identifiable information from children
         under the age of 13. If you believe your child provided personal information on our site,
         please contact us immediately so we can promptly remove it.
       </p>
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
       <h2>7. Contact</h2>
       <p>
         If you have questions about this Privacy Policy, email{" "}
-        <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a>.
+        <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a>.
       </p>
     </LegalPageShell>
   );

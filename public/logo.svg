@@ -1,37 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none">
   <defs>
-    <linearGradient id="sv-logo-bg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#C2593F" />
-      <stop offset="100%" stop-color="#8A3724" />
+    <linearGradient id="yc-logo-bg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3D6B59" />
+      <stop offset="100%" stop-color="#234337" />
     </linearGradient>
   </defs>
   <g transform="translate(2, 2)">
-    <rect width="44" height="44" rx="12" fill="url(#sv-logo-bg)" />
+    <rect width="44" height="44" rx="12" fill="url(#yc-logo-bg)" />
     <rect
       x="3.5"
       y="3.5"
       width="37"
       height="37"
       rx="9"
-      stroke="#F7F5F2"
+      stroke="#F6F4EF"
       stroke-opacity="0.32"
       stroke-width="1.1"
       stroke-dasharray="2.8 2.8"
     />
+    <circle cx="21.5" cy="22.5" r="10.1" stroke="#F6F4EF" stroke-width="2.3" />
     <path
-      d="M30.2 14.8C30.2 11.8 26.8 10.5 22.5 10.5C18.1 10.5 14.8 12.6 14.8 15.7C14.8 19.2 19 20.5 22.9 21.7C26.7 22.9 29.7 24.3 29.7 27.9C29.7 31.5 26 33.5 21.6 33.5C17.4 33.5 14.1 31.9 13.8 28.8"
-      stroke="#F7F5F2"
-      stroke-width="2.9"
+      d="M13.4 18.1C17 16.3 25.1 16.7 30.4 20.5"
+      stroke="#F6F4EF"
+      stroke-width="1.9"
       stroke-linecap="round"
     />
     <path
-      d="M32.1 11.9L12.3 31.7"
-      stroke="#F5E8E2"
-      stroke-width="1.6"
+      d="M11.9 24C16.7 22 24.6 22.7 30.9 26.5"
+      stroke="#E6F0EC"
+      stroke-width="1.8"
       stroke-linecap="round"
-      stroke-opacity="0.9"
+      stroke-opacity="0.92"
     />
-    <circle cx="29.9" cy="14.1" r="1.5" fill="#8A3724" stroke="#F7F5F2" stroke-width="1.2" />
+    <path
+      d="M32.6 11.7L15.4 28.8"
+      stroke="#F6F4EF"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <path
+      d="M32.6 11.7C33.9 10.3 35.3 11.2 34.4 12.9"
+      stroke="#F6F4EF"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
   </g>
   <text
     x="58"
@@ -41,6 +53,6 @@
     font-weight="700"
     letter-spacing="-0.5"
   >
-    <tspan fill="#1F1D1B">Sew</tspan><tspan fill="#C2593F">Velvet</tspan>
+    <tspan fill="#1C211E">YarnCraft</tspan><tspan fill="#3D6B59">Co</tspan>
   </text>
 </svg>

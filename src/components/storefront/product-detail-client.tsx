@@ -102,7 +102,7 @@ export function EtsyProductDetail({
   } = useCart();
 
   const activeGateway = settings?.activeGateway ?? "manual-qris";
-  const storeName = settings?.storeName ?? "SewVelvet";
+  const storeName = settings?.storeName ?? "YarnCraftCo";
   const expiryHours = settings?.policy?.downloadExpiryHours ?? 72;
   const maxDownloads = settings?.policy?.maxDownloads ?? 3;
   const { effectivePriceIDR, originalPriceIDR, discountPercent, isShopSaleApplied } =
@@ -286,7 +286,7 @@ export function EtsyProductDetail({
                   aria-pressed={fav}
                   className="absolute top-3.5 right-3.5 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#222222] shadow-md transition-transform hover:scale-105"
                 >
-                  <Heart className={`h-5 w-5 ${fav ? "fill-[#C2593F] text-[#C2593F]" : ""}`} />
+                  <Heart className={`h-5 w-5 ${fav ? "fill-[#3D6B59] text-[#3D6B59]" : ""}`} />
                 </button>
               </div>
             </div>
@@ -448,7 +448,7 @@ export function EtsyProductDetail({
                           <Star
                             className={`h-6 w-6 transition-colors ${
                               star <= reviewRating
-                                ? "fill-[#C2593F] text-[#C2593F]"
+                                ? "fill-[#3D6B59] text-[#3D6B59]"
                                 : "text-[#CCCCCC]"
                             }`}
                           />
@@ -515,7 +515,7 @@ export function EtsyProductDetail({
                       <p className="text-sm leading-relaxed text-[#222222]">{review.comment}</p>
 
                       <div className="flex flex-wrap items-center gap-2 text-xs text-[#595959]">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F5E8E2] text-[11px] font-bold text-[#9A3412]">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E6F0EC] text-[11px] font-bold text-[#264A3D]">
                           {review.authorName.charAt(0).toUpperCase()}
                         </span>
                         <span className="font-medium text-[#222222]">{review.authorName}</span>
@@ -624,7 +624,7 @@ export function EtsyProductDetail({
                 onClick={() => toggleFavorite(product.id)}
                 className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4D4D4] bg-white px-6 py-2.5 text-xs font-semibold text-[#222222] transition-colors hover:border-[#222222]"
               >
-                <Heart className={`h-4 w-4 ${fav ? "fill-[#C2593F] text-[#C2593F]" : ""}`} />
+                <Heart className={`h-4 w-4 ${fav ? "fill-[#3D6B59] text-[#3D6B59]" : ""}`} />
                 <span>{fav ? "Saved to favorites" : "Add to favorites"}</span>
               </button>
             </div>
@@ -662,7 +662,7 @@ export function EtsyProductDetail({
                         <button
                           type="button"
                           onClick={() => setDescExpanded((prev) => !prev)}
-                          className="mt-2 inline-flex items-center text-xs font-semibold text-[#222222] underline underline-offset-4 hover:text-[#C2593F]"
+                          className="mt-2 inline-flex items-center text-xs font-semibold text-[#222222] underline underline-offset-4 hover:text-[#3D6B59]"
                         >
                           {descExpanded ? "Show less" : "Read more"}
                         </button>
@@ -746,7 +746,7 @@ export function EtsyProductDetail({
                 {openSection === "seller" && (
                   <div className="space-y-3 pb-5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5E8E2] text-[#C2593F]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6F0EC] text-[#3D6B59]">
                         <Store className="h-5 w-5" />
                       </div>
                       <div>

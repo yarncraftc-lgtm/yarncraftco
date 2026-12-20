@@ -51,7 +51,7 @@ export function trackPurchase({
   items: GaEcommerceItem[];
 }) {
   if (typeof window === "undefined") return;
-  const dedupeKey = `sewvelvet:ga_purchase:${transactionId}`;
+  const dedupeKey = `yarncraftco:ga_purchase:${transactionId}`;
   try {
     if (window.sessionStorage.getItem(dedupeKey)) return;
     window.sessionStorage.setItem(dedupeKey, "1");

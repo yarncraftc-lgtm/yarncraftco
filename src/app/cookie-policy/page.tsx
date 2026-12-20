@@ -7,12 +7,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "How SewVelvet uses essential, analytics, and Google AdSense advertising cookies, and how to manage your preferences.",
+    "How YarnCraftCo uses essential, analytics, and Google AdSense advertising cookies, and how to manage your preferences.",
   alternates: { canonical: "/cookie-policy" },
   openGraph: {
-    title: "Cookie Policy | SewVelvet",
+    title: "Cookie Policy | YarnCraftCo",
     description:
-      "How SewVelvet uses essential, analytics, and Google AdSense advertising cookies, and how to manage your preferences.",
+      "How YarnCraftCo uses essential, analytics, and Google AdSense advertising cookies, and how to manage your preferences.",
     url: `${siteConfig.url}/cookie-policy`,
     type: "website",
   },
@@ -22,11 +22,11 @@ export default function CookiePolicyPage() {
   return (
     <LegalPageShell
       title="Cookie Policy"
-      subtitle="Clear information about the cookies and local storage technologies used on SewVelvet."
+      subtitle="Clear information about the cookies and local storage technologies used on YarnCraftCo."
       lastUpdated="December 2026"
     >
       <p>
-        This Cookie Policy explains how <strong>SewVelvet</strong> ({siteConfig.url}) uses cookies,
+        This Cookie Policy explains how <strong>YarnCraftCo</strong> ({siteConfig.url}) uses cookies,
         local storage, and similar technologies when you browse our catalog, read our crochet and
         craft guides, or purchase digital downloads.
       </p>
@@ -54,7 +54,7 @@ export default function CookiePolicyPage() {
         <li>
           <strong>Advertising Cookies (Google AdSense):</strong> Third-party vendors, including
           Google, use cookies (such as the Google advertising cookie) to serve ads based on your
-          prior visits to SewVelvet or other websites across the internet. Google&rsquo;s use of
+          prior visits to YarnCraftCo or other websites across the internet. Google&rsquo;s use of
           advertising cookies enables it and its partners to serve ads to you based on your visits
           to this site and/or other sites on the internet.
         </li>
@@ -96,9 +96,9 @@ export default function CookiePolicyPage() {
       <h2>4. Updates &amp; Contact</h2>
       <p>
         We may update this Cookie Policy periodically to reflect legal or operational changes. For
-        questions about cookies or privacy on SewVelvet, please review our{" "}
+        questions about cookies or privacy on YarnCraftCo, please review our{" "}
         <a href="/privacy-policy">Privacy Policy</a> or email us at{" "}
-        <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a>.
+        <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a>.
       </p>
     </LegalPageShell>
   );

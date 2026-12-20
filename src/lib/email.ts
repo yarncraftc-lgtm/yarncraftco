@@ -198,11 +198,11 @@ export async function sendRetargetingEmail({
 }): Promise<{ delivered: boolean }> {
   const html = `
     <div style="font-family: sans-serif; color: #222222; max-width: 600px; line-height: 1.6;">
-      <h2 style="color: #C2593F;">${escapeHtml(storeName)}</h2>
+      <h2 style="color: #3D6B59;">${escapeHtml(storeName)}</h2>
       <p>Hi ${escapeHtml(customerName || "there")},</p>
       ${
         discountLabel
-          ? `<div style="background: #F5E8E2; padding: 12px 16px; border-radius: 10px; font-weight: bold; margin: 16px 0;">${escapeHtml(discountLabel)}</div>`
+          ? `<div style="background: #E6F0EC; padding: 12px 16px; border-radius: 10px; font-weight: bold; margin: 16px 0;">${escapeHtml(discountLabel)}</div>`
           : ""
       }
       <p style="white-space: pre-line;">${escapeHtml(message)}</p>
@@ -254,11 +254,11 @@ export async function sendRetargetingEmailsBatch(
   const from = fromEmail || "onboarding@resend.dev";
   const buildHtml = (customerName: string) => `
     <div style="font-family: sans-serif; color: #222222; max-width: 600px; line-height: 1.6;">
-      <h2 style="color: #C2593F;">${escapeHtml(storeName)}</h2>
+      <h2 style="color: #3D6B59;">${escapeHtml(storeName)}</h2>
       <p>Hi ${escapeHtml(customerName || "there")},</p>
       ${
         discountLabel
-          ? `<div style="background: #F5E8E2; padding: 12px 16px; border-radius: 10px; font-weight: bold; margin: 16px 0;">${escapeHtml(discountLabel)}</div>`
+          ? `<div style="background: #E6F0EC; padding: 12px 16px; border-radius: 10px; font-weight: bold; margin: 16px 0;">${escapeHtml(discountLabel)}</div>`
           : ""
       }
       <p style="white-space: pre-line;">${escapeHtml(message)}</p>

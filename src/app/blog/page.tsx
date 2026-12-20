@@ -195,7 +195,7 @@ export default async function BlogIndexPage() {
                   {post.product && (
                     <Link
                       href={`/products/${post.product.slug}`}
-                      className="mt-2.5 text-xs font-medium text-[#C2593F] hover:underline"
+                      className="mt-2.5 text-xs font-medium text-[#3D6B59] hover:underline"
                     >
                       Related pattern: {post.product.title}
                     </Link>

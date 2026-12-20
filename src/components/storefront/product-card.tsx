@@ -80,7 +80,7 @@ export function EtsyProductCard({
           aria-pressed={isFavorite}
           className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-md bg-white/95 text-[#222222] shadow-sm transition-colors hover:bg-white"
         >
-          <Heart className={`h-3.5 w-3.5 ${isFavorite ? "fill-[#C2593F] text-[#C2593F]" : ""}`} />
+          <Heart className={`h-3.5 w-3.5 ${isFavorite ? "fill-[#3D6B59] text-[#3D6B59]" : ""}`} />
         </button>
       </div>
 

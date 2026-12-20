@@ -123,7 +123,7 @@ export function RealtimeDashboard({ initialMetrics }: { initialMetrics: Dashboar
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-base">
-              <Activity className="h-4 w-4 text-[#C2593F]" />
+              <Activity className="h-4 w-4 text-[#3D6B59]" />
               <span>Product Performance (Views &amp; 30d Sales)</span>
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>
@@ -160,7 +160,7 @@ export function RealtimeDashboard({ initialMetrics }: { initialMetrics: Dashboar
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-base">
-              <ShoppingBag className="h-4 w-4 text-[#C2593F]" />
+              <ShoppingBag className="h-4 w-4 text-[#3D6B59]" />
               <span>Recent Orders &amp; Customer Emails</span>
             </CardTitle>
             <Button variant="ghost" size="sm" asChild>

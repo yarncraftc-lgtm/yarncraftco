@@ -14,7 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { SewVelvetBrand } from "@/components/brand/sewvelvet-logo";
+import { YarnCraftBrand } from "@/components/brand/yarncraftco-logo";
 
 const links = [
   { href: "/admin", label: "Analytics" },
@@ -42,7 +42,7 @@ export function AdminNavigation({ user }: AdminNavigationProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
         <div className="flex items-center gap-8">
           <Link href="/admin" className="flex items-center">
-            <SewVelvetBrand markClassName="h-7 w-7" textClassName="text-lg sm:text-lg" />
+            <YarnCraftBrand markClassName="h-7 w-7" textClassName="text-lg sm:text-lg" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Admin navigation">
@@ -98,7 +98,7 @@ export function AdminNavigation({ user }: AdminNavigationProps) {
             <SheetContent side="left" className="flex w-72 flex-col bg-white p-0">
               <SheetHeader className="border-b border-[#E5E7EB] px-6 py-5 text-left">
                 <SheetTitle className="flex items-center">
-                  <SewVelvetBrand markClassName="h-7 w-7" textClassName="text-lg sm:text-lg" />
+                  <YarnCraftBrand markClassName="h-7 w-7" textClassName="text-lg sm:text-lg" />
                 </SheetTitle>
                 <p className="text-xs text-[#6B7280]">Store administration</p>
               </SheetHeader>

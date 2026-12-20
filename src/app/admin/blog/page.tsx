@@ -77,7 +77,7 @@ export default async function AdminBlogPage({
       posts={serializedPosts}
       products={studioProducts}
       initialProductId={params.productId ?? null}
-      storeName={settings?.storeName || "SewVelvet"}
+      storeName={settings?.storeName || "YarnCraftCo"}
     />
   );
 }

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   }
 
   const settings = await prisma.settings.findFirst({ orderBy: { createdAt: "desc" } });
-  const storeName = settings?.storeName ?? "SewVelvet";
+  const storeName = settings?.storeName ?? "YarnCraftCo";
   const fromEmail = settings?.contactEmail ?? null;
   const storeUrl = getAppBaseUrl();
   const transportConfigured = isEmailTransportConfigured();

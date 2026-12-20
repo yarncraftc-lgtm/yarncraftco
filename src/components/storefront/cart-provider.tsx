@@ -367,7 +367,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         <SheetContent side="right" className="flex w-full flex-col px-4 sm:max-w-md sm:px-6">
           <SheetHeader className="border-b px-0 pb-4">
             <SheetTitle className="flex items-center gap-2 font-serif text-xl">
-              <ShoppingBag className="h-5 w-5 text-[#C2593F]" />
+              <ShoppingBag className="h-5 w-5 text-[#3D6B59]" />
               <span>Your Cart ({itemCount})</span>
             </SheetTitle>
             <SheetDescription>

@@ -21,7 +21,7 @@ import {
 import { isShopSaleActive } from "@/lib/pricing";
 import type { PublicSettings } from "@/lib/serializers";
 import { useCart } from "@/components/storefront/cart-provider";
-import { SewVelvetBrand, SewVelvetMark } from "@/components/brand/sewvelvet-logo";
+import { YarnCraftBrand, YarnCraftMark } from "@/components/brand/yarncraftco-logo";
 import { openCookieConsentBanner } from "@/components/storefront/cookie-consent-banner";
 
 const AuthModal = dynamic(
@@ -76,7 +76,7 @@ export function EtsyHeader({
       }
     }
   };
-  const storeName = settings?.storeName ?? "SewVelvet";
+  const storeName = settings?.storeName ?? "YarnCraftCo";
   const saleActive = isShopSaleActive(settings?.shopSale);
 
   const accountHref = session?.user
@@ -104,7 +104,7 @@ export function EtsyHeader({
       {saleActive && settings?.shopSale && (
         <div className="bg-[#222222] px-4 py-1.5 text-center text-xs font-medium text-white">
           <span className="inline-flex items-center gap-1.5">
-            <Tag className="h-3.5 w-3.5 text-[#C2593F]" />
+            <Tag className="h-3.5 w-3.5 text-[#3D6B59]" />
             <span>
               {settings.shopSale.label || "Whole-Shop Sale"}: {settings.shopSale.percent}% off all
               digital products
@@ -123,12 +123,12 @@ export function EtsyHeader({
                 height={32}
                 className="h-8 w-8 rounded-full object-cover"
               />
-              <span className="font-serif text-xl font-bold tracking-tight text-[#C2593F] sm:text-2xl">
+              <span className="font-serif text-xl font-bold tracking-tight text-[#3D6B59] sm:text-2xl">
                 {storeName}
               </span>
             </>
           ) : (
-            <SewVelvetBrand name={storeName} />
+            <YarnCraftBrand name={storeName} />
           )}
         </Link>
 
@@ -150,7 +150,7 @@ export function EtsyHeader({
           <button
             type="submit"
             aria-label="Search"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C2593F] text-white transition-transform hover:scale-105 hover:bg-[#A34630]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#3D6B59] text-white transition-transform hover:scale-105 hover:bg-[#2E5445]"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -161,7 +161,7 @@ export function EtsyHeader({
             href="/blog"
             className="hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5] md:inline-flex"
           >
-            <BookOpen className="h-4 w-4 text-[#C2593F]" />
+            <BookOpen className="h-4 w-4 text-[#3D6B59]" />
             <span>Free Patterns</span>
           </Link>
 
@@ -173,13 +173,13 @@ export function EtsyHeader({
                 aria-pressed={onlyFavorites}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                   onlyFavorites
-                    ? "bg-[#F5E8E2] text-[#222222]"
+                    ? "bg-[#E6F0EC] text-[#222222]"
                     : "text-[#222222] hover:bg-[#F5F5F5]"
                 }`}
               >
                 <Heart
                   className={`h-4 w-4 ${
-                    onlyFavorites || favoriteCount > 0 ? "fill-[#C2593F] text-[#C2593F]" : ""
+                    onlyFavorites || favoriteCount > 0 ? "fill-[#3D6B59] text-[#3D6B59]" : ""
                   }`}
                 />
                 <span>Favorites</span>
@@ -195,7 +195,7 @@ export function EtsyHeader({
                 className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[#222222] transition-colors hover:bg-[#F5F5F5]"
               >
                 <Heart
-                  className={`h-4 w-4 ${favoriteCount > 0 ? "fill-[#C2593F] text-[#C2593F]" : ""}`}
+                  className={`h-4 w-4 ${favoriteCount > 0 ? "fill-[#3D6B59] text-[#3D6B59]" : ""}`}
                 />
                 <span>Favorites</span>
                 {favoriteCount > 0 && (
@@ -235,7 +235,7 @@ export function EtsyHeader({
             <ShoppingBag className="h-5 w-5" />
             <span className="hidden sm:inline">Cart</span>
             {itemCount > 0 && (
-              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C2593F] px-1.5 text-[11px] font-bold leading-none text-white">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#3D6B59] px-1.5 text-[11px] font-bold leading-none text-white">
                 {itemCount}
               </span>
             )}
@@ -253,7 +253,7 @@ export function EtsyHeader({
             href="/"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
               pathname === "/"
-                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
                 : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
             }`}
           >
@@ -263,7 +263,7 @@ export function EtsyHeader({
             href="/blog"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
               pathname?.startsWith("/blog")
-                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
                 : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
             }`}
           >
@@ -273,7 +273,7 @@ export function EtsyHeader({
             href="/about"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
               pathname === "/about"
-                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
                 : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
             }`}
           >
@@ -283,7 +283,7 @@ export function EtsyHeader({
             href="/contact"
             className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
               pathname === "/contact"
-                ? "bg-[#F5E8E2] font-semibold text-[#C2593F]"
+                ? "bg-[#E6F0EC] font-semibold text-[#3D6B59]"
                 : "hover:bg-[#F0EDE8] hover:text-[#1F1D1B]"
             }`}
           >
@@ -383,7 +383,7 @@ export function MobileIosBottomNav({
           {/* Animated Sliding iOS Active Pill */}
           <div className="pointer-events-none absolute inset-1.5">
             <div
-              className="h-full w-1/5 rounded-[22px] bg-[#C2593F]/[0.12] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              className="h-full w-1/5 rounded-[22px] bg-[#3D6B59]/[0.12] transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
               style={{ transform: `translateX(${activeTabIndex * 100}%)` }}
             />
           </div>
@@ -393,7 +393,7 @@ export function MobileIosBottomNav({
               type="button"
               onClick={handleHome}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 0 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                activeTabIndex === 0 ? "text-[#3D6B59]" : "text-[#6E6E73]"
               }`}
             >
               <Home
@@ -408,7 +408,7 @@ export function MobileIosBottomNav({
             <Link
               href="/blog"
               className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 1 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                activeTabIndex === 1 ? "text-[#3D6B59]" : "text-[#6E6E73]"
               }`}
             >
               <BookOpen
@@ -424,7 +424,7 @@ export function MobileIosBottomNav({
               type="button"
               onClick={() => setCartOpen(true)}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 2 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                activeTabIndex === 2 ? "text-[#3D6B59]" : "text-[#6E6E73]"
               }`}
             >
               <span
@@ -437,7 +437,7 @@ export function MobileIosBottomNav({
                   strokeWidth={activeTabIndex === 2 ? 2.3 : 1.8}
                 />
                 {itemCount > 0 && (
-                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2593F] px-1 text-[9px] font-bold leading-none text-white shadow-sm">
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#3D6B59] px-1 text-[9px] font-bold leading-none text-white shadow-sm">
                     {itemCount}
                   </span>
                 )}
@@ -449,7 +449,7 @@ export function MobileIosBottomNav({
               type="button"
               onClick={handleFavorites}
               className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                activeTabIndex === 3 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                activeTabIndex === 3 ? "text-[#3D6B59]" : "text-[#6E6E73]"
               }`}
             >
               <span
@@ -459,7 +459,7 @@ export function MobileIosBottomNav({
               >
                 <Heart
                   className={`h-[20px] w-[20px] ${
-                    onlyFavorites ? "fill-[#C2593F] text-[#C2593F]" : ""
+                    onlyFavorites ? "fill-[#3D6B59] text-[#3D6B59]" : ""
                   }`}
                   strokeWidth={activeTabIndex === 3 ? 2.3 : 1.8}
                 />
@@ -476,7 +476,7 @@ export function MobileIosBottomNav({
               <Link
                 href={accountHref}
                 className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                  activeTabIndex === 4 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                  activeTabIndex === 4 ? "text-[#3D6B59]" : "text-[#6E6E73]"
                 }`}
               >
                 <User
@@ -492,7 +492,7 @@ export function MobileIosBottomNav({
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
                 className={`flex flex-col items-center justify-center gap-0.5 rounded-[22px] text-[10px] font-semibold transition-all duration-200 active:scale-90 ${
-                  activeTabIndex === 4 ? "text-[#C2593F]" : "text-[#6E6E73]"
+                  activeTabIndex === 4 ? "text-[#3D6B59]" : "text-[#6E6E73]"
                 }`}
               >
                 <User
@@ -516,7 +516,7 @@ export function MobileIosBottomNav({
 }
 
 export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
-  const storeName = settings?.storeName ?? "SewVelvet";
+  const storeName = settings?.storeName ?? "YarnCraftCo";
   const expiryHours = settings?.policy?.downloadExpiryHours ?? 72;
   const maxDownloads = settings?.policy?.maxDownloads ?? 3;
 
@@ -555,14 +555,14 @@ export function EtsyFooter({ settings }: { settings: PublicSettings | null }) {
 
         <div className="flex flex-col items-start justify-between gap-4 pt-8 text-sm text-[#595959] sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
-            <SewVelvetMark className="h-6 w-6" />
-            <span className="font-serif text-base font-bold text-[#1F1D1B]">
-              {storeName.trim().toLowerCase() === "sewvelvet" ? (
+            <YarnCraftMark className="h-6 w-6" />
+            <span className="font-serif text-base font-bold text-[#1C211E]">
+              {storeName.trim().toLowerCase() === "yarncraftco" ? (
                 <>
-                  Sew<span className="text-[#C2593F]">Velvet</span>
+                  YarnCraft<span className="text-[#3D6B59]">Co</span>
                 </>
               ) : (
-                <span className="text-[#C2593F]">{storeName}</span>
+                <span className="text-[#3D6B59]">{storeName}</span>
               )}
             </span>
             <span className="text-[#757575]">· Copyright {new Date().getFullYear()} - Digital Downloads</span>

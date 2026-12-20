@@ -8,12 +8,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms of Service and digital product licensing terms for SewVelvet (www.sewvelvet.com).",
+    "Terms of Service and digital product licensing terms for YarnCraftCo (www.yarncraftco.com).",
   alternates: { canonical: "/terms" },
   openGraph: {
     title: `Terms & Conditions | ${siteConfig.name}`,
     description:
-      "Terms of Service and digital product licensing terms for SewVelvet (www.sewvelvet.com).",
+      "Terms of Service and digital product licensing terms for YarnCraftCo (www.yarncraftco.com).",
     url: `${siteConfig.url}/terms`,
   },
 };
@@ -22,18 +22,18 @@ export default function TermsPage() {
   return (
     <LegalPageShell
       title="Terms & Conditions"
-      subtitle="Rules and licensing terms governing your use of SewVelvet and its digital products."
+      subtitle="Rules and licensing terms governing your use of YarnCraftCo and its digital products."
       lastUpdated="December 2026"
     >
       <p>
-        By accessing or purchasing from <strong>SewVelvet</strong> (https://www.sewvelvet.com), you
+        By accessing or purchasing from <strong>YarnCraftCo</strong> (https://www.yarncraftco.com), you
         agree to be bound by these Terms &amp; Conditions. Please read them carefully before using
         our website or downloading our digital files.
       </p>
 
       <h2>1. Digital Products Only</h2>
       <p>
-        All items sold on SewVelvet are <strong>digital downloads</strong> (such as PDF patterns,
+        All items sold on YarnCraftCo are <strong>digital downloads</strong> (such as PDF patterns,
         templates, and digital bundles). No physical items are shipped. Files become available
         immediately after payment confirmation.
       </p>
@@ -42,7 +42,7 @@ export default function TermsPage() {
       <ul>
         <li>
           All patterns, designs, graphics, templates, and written guides are the intellectual
-          property of SewVelvet and protected by copyright law.
+          property of YarnCraftCo and protected by copyright law.
         </li>
         <li>
           Your purchase grants you a non-exclusive, non-transferable license for personal use.
@@ -76,15 +76,15 @@ export default function TermsPage() {
 
       <h2>6. Limitation of Liability</h2>
       <p>
-        SewVelvet provides all website content and digital files &ldquo;as is&rdquo; without
-        warranties of any kind. In no event shall SewVelvet be liable for any indirect,
+        YarnCraftCo provides all website content and digital files &ldquo;as is&rdquo; without
+        warranties of any kind. In no event shall YarnCraftCo be liable for any indirect,
         incidental, or consequential damages arising from the use of our website or products.
       </p>
 
       <h2>7. Contact</h2>
       <p>
         Questions regarding these Terms should be sent to{" "}
-        <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a>.
+        <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a>.
       </p>
     </LegalPageShell>
   );

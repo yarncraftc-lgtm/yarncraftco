@@ -10,12 +10,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact SewVelvet for order support, digital download assistance, pattern questions, or business inquiries.",
+    "Contact YarnCraftCo for order support, digital download assistance, pattern questions, or business inquiries.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: `Contact Us | ${siteConfig.name}`,
     description:
-      "Contact SewVelvet for order support, digital download assistance, pattern questions, or business inquiries.",
+      "Contact YarnCraftCo for order support, digital download assistance, pattern questions, or business inquiries.",
     url: `${siteConfig.url}/contact`,
   },
 };
@@ -27,7 +27,7 @@ export default function ContactPage() {
       subtitle="Need help with an order, download link, or pattern question? We are here to help."
     >
       <p>
-        If you have questions about any digital pattern on <strong>SewVelvet</strong>, need
+        If you have questions about any digital pattern on <strong>YarnCraftCo</strong>, need
         assistance accessing your download, or would like to reach out regarding partnerships or
         feedback, send us a message using the form below or email us directly.
       </p>
@@ -44,7 +44,7 @@ export default function ContactPage() {
             For order help, download links, and general inquiries:
           </p>
           <p className="mt-2 text-sm">
-            <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a>
+            <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a>
           </p>
         </div>
 

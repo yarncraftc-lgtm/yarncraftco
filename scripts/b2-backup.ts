@@ -20,7 +20,7 @@ function loadEnvLocal() {
 
 loadEnvLocal();
 
-const bucket = process.env.B2_BUCKET || "sew-velvet-files";
+const bucket = process.env.B2_BUCKET || "sewvelvet-pins";
 const endpoint = process.env.B2_ENDPOINT || "https://s3.us-east-005.backblazeb2.com";
 const derivedRegion = endpoint.match(/s3\.([a-z0-9-]+)\.backblazeb2\.com/i)?.[1];
 const region = process.env.B2_REGION || derivedRegion || "us-east-005";
@@ -46,7 +46,7 @@ const prisma = new PrismaClient();
 
 async function main() {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-  const fileName = `sewvelvet-db-backup-${timestamp}.json.gz`;
+  const fileName = `yarncraftco-db-backup-${timestamp}.json.gz`;
 
   console.log("Exporting database snapshot...");
   const [
@@ -85,7 +85,7 @@ async function main() {
 
   const snapshot = {
     version: 1,
-    brand: "SewVelvet",
+    brand: "YarnCraftCo",
     exportedAt: new Date().toISOString(),
     counts: {
       users: users.length,

@@ -54,7 +54,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings | null }) {
     resolveString(paymentConfig.activeGateway, "manual-qris"),
   );
   const [testMode, setTestMode] = useState<boolean>(resolveBoolean(paymentConfig.testMode, true));
-  const [storeName, setStoreName] = useState(settings?.storeName ?? "SewVelvet");
+  const [storeName, setStoreName] = useState(settings?.storeName ?? "YarnCraftCo");
   const [storeLogoUrl, setStoreLogoUrl] = useState(settings?.storeLogoUrl ?? "");
   const [contactEmail, setContactEmail] = useState(settings?.contactEmail ?? "support@example.com");
   const [downloadExpiryHours, setDownloadExpiryHours] = useState(
@@ -297,7 +297,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings | null }) {
           <CardTitle>Store Settings &amp; Whole-Shop Sale</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          <section className="space-y-4 rounded-xl border border-[#F5E8E2] bg-[#FFF9F2] p-4">
+          <section className="space-y-4 rounded-xl border border-[#E6F0EC] bg-[#F3F8F5] p-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h3 className="text-sm font-semibold text-[#222222]">Whole-Shop Sale Discount</h3>
@@ -696,7 +696,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings | null }) {
                     <Input
                       value={storageBucket}
                       onChange={(event) => setStorageBucket(event.target.value)}
-                      placeholder={storageProvider === "b2" ? "sew-velvet-files" : "digital-store-products"}
+                      placeholder={storageProvider === "b2" ? "sewvelvet-pins" : "digital-store-products"}
                     />
                   </div>
                 </div>

@@ -8,12 +8,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Refund & Digital Delivery Policy",
   description:
-    "Instant digital download delivery details and refund policy for SewVelvet digital products.",
+    "Instant digital download delivery details and refund policy for YarnCraftCo digital products.",
   alternates: { canonical: "/refund-policy" },
   openGraph: {
     title: `Refund & Digital Delivery Policy | ${siteConfig.name}`,
     description:
-      "Instant digital download delivery details and refund policy for SewVelvet digital products.",
+      "Instant digital download delivery details and refund policy for YarnCraftCo digital products.",
     url: `${siteConfig.url}/refund-policy`,
   },
 };
@@ -27,7 +27,7 @@ export default function RefundPolicyPage() {
     >
       <h2>1. Instant Digital Delivery</h2>
       <p>
-        Every product sold on <strong>SewVelvet</strong> is a digital file delivered
+        Every product sold on <strong>YarnCraftCo</strong> is a digital file delivered
         electronically. Immediately after your payment is confirmed:
       </p>
       <ul>
@@ -63,7 +63,7 @@ export default function RefundPolicyPage() {
 
       <h2>3. How to Request Support or a Refund</h2>
       <p>
-        Please email <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a> within
+        Please email <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a> within
         7 days of purchase with your order number and a brief description of the issue, or visit
         our <Link href="/contact">Contact Us</Link> page.
       </p>

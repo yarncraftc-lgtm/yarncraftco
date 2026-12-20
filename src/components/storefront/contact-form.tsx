@@ -84,7 +84,7 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Jane Doe"
-            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#C2593F] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#3D6B59] focus:bg-white focus:outline-none"
           />
         </div>
         <div className="space-y-1.5">
@@ -98,7 +98,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#C2593F] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#3D6B59] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -112,7 +112,7 @@ export function ContactForm() {
             id="contact-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#C2593F] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#3D6B59] focus:bg-white focus:outline-none"
           >
             <option value="order">Order &amp; Download Support</option>
             <option value="pattern">Crochet Pattern Question</option>
@@ -131,7 +131,7 @@ export function ContactForm() {
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="INV-2026..."
-            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#C2593F] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2 text-sm text-[#1F1D1B] focus:border-[#3D6B59] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -148,7 +148,7 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us how we can help with your pattern, order, or question..."
-          className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2.5 text-sm text-[#1F1D1B] focus:border-[#C2593F] focus:bg-white focus:outline-none"
+          className="w-full rounded-lg border border-[#D4CFC9] bg-[#FAF9F7] px-3.5 py-2.5 text-sm text-[#1F1D1B] focus:border-[#3D6B59] focus:bg-white focus:outline-none"
         />
       </div>
 
@@ -161,7 +161,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center gap-2 rounded-full bg-[#C2593F] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A34630] disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full bg-[#3D6B59] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2E5445] disabled:opacity-60"
       >
         {submitting ? (
           <>

@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { SewVelvetMark } from "@/components/brand/sewvelvet-logo";
+import { YarnCraftMark } from "@/components/brand/yarncraftco-logo";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email"),
@@ -122,7 +122,7 @@ export function AuthModal({
         return;
       }
 
-      toast.success("Account created! Welcome to SewVelvet.");
+      toast.success("Account created! Welcome to YarnCraftCo.");
       signupForm.reset();
       onOpenChange(false);
       if (callbackUrl && callbackUrl.startsWith("/")) {
@@ -147,9 +147,9 @@ export function AuthModal({
         <div className="flex items-start justify-between gap-3">
           <DialogHeader className="space-y-1 text-left">
             <div className="flex items-center gap-2.5">
-              <SewVelvetMark className="h-7 w-7" />
+              <YarnCraftMark className="h-7 w-7" />
               <DialogTitle className="font-serif text-xl text-[#222222]">
-                {tab === "signin" ? "Sign in to SewVelvet" : "Create your account"}
+                {tab === "signin" ? "Sign in to YarnCraftCo" : "Create your account"}
               </DialogTitle>
             </div>
             <DialogDescription className="text-xs text-[#595959]">

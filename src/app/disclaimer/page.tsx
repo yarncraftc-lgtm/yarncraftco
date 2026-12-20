@@ -7,12 +7,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Disclaimer",
   description:
-    "General information, advertising, and external links disclaimer for SewVelvet.",
+    "General information, advertising, and external links disclaimer for YarnCraftCo.",
   alternates: { canonical: "/disclaimer" },
   openGraph: {
     title: `Disclaimer | ${siteConfig.name}`,
     description:
-      "General information, advertising, and external links disclaimer for SewVelvet.",
+      "General information, advertising, and external links disclaimer for YarnCraftCo.",
     url: `${siteConfig.url}/disclaimer`,
   },
 };
@@ -26,7 +26,7 @@ export default function DisclaimerPage() {
     >
       <p>
         The information, tutorials, blog articles, and digital products provided on{" "}
-        <strong>SewVelvet</strong> (https://www.sewvelvet.com) are published in good faith for
+        <strong>YarnCraftCo</strong> (https://www.yarncraftco.com) are published in good faith for
         general informational and creative purposes.
       </p>
 
@@ -34,14 +34,14 @@ export default function DisclaimerPage() {
       <p>
         Finished craft projects (such as crochet plushies or amigurumi made from our PDF patterns)
         may vary depending on yarn weight, hook size, stitch tension, and individual skill level.
-        SewVelvet cannot guarantee identical finished results.
+        YarnCraftCo cannot guarantee identical finished results.
       </p>
 
       <h2>2. Advertising &amp; Sponsored Content</h2>
       <p>
         This website may display third-party advertisements (including Google AdSense) to help
         support our free tutorials and blog content. Advertisements are clearly distinguished from
-        editorial content, and SewVelvet does not directly endorse every third-party product or
+        editorial content, and YarnCraftCo does not directly endorse every third-party product or
         service advertised.
       </p>
 
@@ -55,7 +55,7 @@ export default function DisclaimerPage() {
       <h2>4. Contact</h2>
       <p>
         If you have any questions about this Disclaimer, please contact us at{" "}
-        <a href="mailto:official@sewvelvet.com">official@sewvelvet.com</a>.
+        <a href="mailto:hello@yarncraftco.com">hello@yarncraftco.com</a>.
       </p>
     </LegalPageShell>
   );

@@ -1,11 +1,11 @@
 {
-  "name": "SewVelvet — Instant Digital Downloads",
-  "short_name": "SewVelvet",
-  "description": "Instant digital marketplace for sewing patterns, craft templates, ebooks, and creative assets.",
+  "name": "YarnCraftCo — Instant Digital Downloads",
+  "short_name": "YarnCraftCo",
+  "description": "Instant digital marketplace for crochet patterns, amigurumi PDF tutorials, and creative yarn craft guides.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7F5F2",
-  "theme_color": "#C2593F",
+  "background_color": "#F6F4EF",
+  "theme_color": "#3D6B59",
   "icons": [
     {
       "src": "/favicon.svg",
