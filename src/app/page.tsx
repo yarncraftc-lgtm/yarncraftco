@@ -186,7 +186,7 @@ export default async function HomePage() {
                 )}
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-center gap-1.5 text-xs text-[#6B7280]">
-                    <span className="font-medium text-[#374151]">By Muhammad Tanveer Yaseen</span>
+                    <span className="font-medium text-[#374151]">By Muhammad Qadeer</span>
                     <span>·</span>
                     <time dateTime={(post.publishedAt ?? post.createdAt).toISOString()}>
                       {(post.publishedAt ?? post.createdAt).toLocaleDateString("en-US", {

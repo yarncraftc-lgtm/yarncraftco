@@ -286,7 +286,7 @@ export default async function BlogArticlePage({
         inLanguage: "en-US",
         author: {
           "@type": "Person",
-          name: "Muhammad Tanveer Yaseen",
+          name: "Muhammad Qadeer",
           jobTitle: "Founder & Pattern Curator",
           url: `${siteConfig.url}/about`,
         },
@@ -359,7 +359,7 @@ export default async function BlogArticlePage({
               <Link href="/about" className="flex items-center gap-2.5 group">
                 <Image
                   src="/founder-avatar.svg"
-                  alt="Muhammad Tanveer Yaseen"
+                  alt="Muhammad Qadeer"
                   width={36}
                   height={36}
                   className="h-9 w-9 rounded-full border border-[#E5E3DD]"
@@ -371,7 +371,7 @@ export default async function BlogArticlePage({
                     itemType="https://schema.org/Person"
                     className="block font-semibold text-[#1F1D1B] group-hover:text-[#D44D7A]"
                   >
-                    <span itemProp="name">Muhammad Tanveer Yaseen</span>
+                    <span itemProp="name">Muhammad Qadeer</span>
                   </span>
                   <span className="block text-[11px] text-[#6B7280]">
                     Founder &amp; Pattern Curator, {storeName}
@@ -432,7 +432,7 @@ export default async function BlogArticlePage({
           >
             <Image
               src="/founder-avatar.svg"
-              alt="Muhammad Tanveer Yaseen"
+              alt="Muhammad Qadeer"
               width={64}
               height={64}
               className="h-16 w-16 shrink-0 rounded-full border border-[#E5E3DD]"
@@ -442,7 +442,7 @@ export default async function BlogArticlePage({
                 About the Author
               </p>
               <p className="font-serif text-base font-semibold text-[#1F1D1B]">
-                Muhammad Tanveer Yaseen
+                Muhammad Qadeer
               </p>
               <p className="text-xs leading-relaxed text-[#595959]">
                 Founder &amp; Pattern Curator at {storeName}. Focused on beginner-friendly amigurumi

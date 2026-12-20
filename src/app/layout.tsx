@@ -32,7 +32,11 @@ const getCachedStoreName = unstable_cache(
     const settings = await prisma.settings
       .findFirst({ orderBy: { createdAt: "desc" }, select: { storeName: true } })
       .catch(() => null);
-    return settings?.storeName || siteConfig.name;
+    const raw = settings?.storeName;
+    if (!raw || /^sew\s*velvet$/i.test(raw.trim())) {
+      return siteConfig.name;
+    }
+    return raw;
   },
   ["layout-store-name"],
   { revalidate: 300 },

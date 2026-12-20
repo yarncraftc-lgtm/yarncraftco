@@ -35,7 +35,7 @@ export default function AboutPage() {
       <div className="flex flex-col items-start gap-5 rounded-2xl border border-[#EAEAEA] bg-[#F7F5F2] p-5 sm:flex-row sm:items-center sm:p-6">
         <Image
           src="/founder-avatar.svg"
-          alt="Muhammad Tanveer Yaseen — Founder of YarnCraftCo"
+          alt="Muhammad Qadeer — Founder of YarnCraftCo"
           width={96}
           height={96}
           className="h-24 w-24 shrink-0 rounded-full border-2 border-white shadow-sm"
@@ -45,10 +45,10 @@ export default function AboutPage() {
             Founder &amp; Pattern Curator
           </p>
           <h3 className="font-serif text-xl font-semibold text-[#1F1D1B]">
-            Muhammad Tanveer Yaseen
+            Muhammad Qadeer
           </h3>
           <p className="text-sm leading-relaxed text-[#4B4742]">
-            Muhammad Tanveer Yaseen founded YarnCraftCo to bring makers a clean, distraction-free
+            Muhammad Qadeer founded YarnCraftCo to bring makers a clean, distraction-free
             library of instant-download PDF patterns and practical crochet education. Every tutorial
             on our blog—from hook sizing charts and magic ring alternatives to safe plushie
             stuffing—is written to help beginners finish projects they are proud to gift and keep.
