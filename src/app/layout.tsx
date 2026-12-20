@@ -74,18 +74,13 @@ export async function generateMetadata(): Promise<Metadata> {
         "application/rss+xml": `${siteConfig.url}/feed.xml`,
       },
     },
-    ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.PINTEREST_DOMAIN_VERIFY
-      ? {
-          verification: {
-            ...(process.env.GOOGLE_SITE_VERIFICATION
-              ? { google: process.env.GOOGLE_SITE_VERIFICATION }
-              : {}),
-            ...(process.env.PINTEREST_DOMAIN_VERIFY
-              ? { other: { "p:domain_verify": process.env.PINTEREST_DOMAIN_VERIFY } }
-              : {}),
-          },
-        }
-      : {}),
+    verification: {
+      google:
+        process.env.GOOGLE_SITE_VERIFICATION || "kUgOfjeI2JJBFpVuau3UEBlf95em_9S2PVJLR2TKroM",
+      ...(process.env.PINTEREST_DOMAIN_VERIFY
+        ? { other: { "p:domain_verify": process.env.PINTEREST_DOMAIN_VERIFY } }
+        : {}),
+    },
     robots: {
       index: true,
       follow: true,
