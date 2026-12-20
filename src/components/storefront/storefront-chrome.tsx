@@ -277,7 +277,7 @@ export function EtsyHeader({
                 : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
             }`}
           >
-            About
+            About Us
           </Link>
           <Link
             href="/contact"
@@ -287,7 +287,37 @@ export function EtsyHeader({
                 : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
             }`}
           >
-            Contact
+            Contact Us
+          </Link>
+          <Link
+            href="/privacy-policy"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname === "/privacy-policy"
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
+            }`}
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname === "/terms"
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
+            }`}
+          >
+            Terms
+          </Link>
+          <Link
+            href="/disclaimer"
+            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
+              pathname === "/disclaimer"
+                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
+                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
+            }`}
+          >
+            Disclaimer
           </Link>
         </div>
       </nav>
