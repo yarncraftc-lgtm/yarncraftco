@@ -6,6 +6,9 @@ import { requireAdminSession } from "@/lib/auth-helpers";
 import { recordAdminAudit } from "@/lib/audit";
 import { getClientIp } from "@/lib/rate-limit";
 
+import { assertNoQueryInjection } from "@/lib/db/security";
+import { revalidateBlogCategoryPaths } from "@/lib/blog-categories";
+
 const updateBlogSchema = z.object({
   title: z.string().trim().min(2).max(180),
   slug: z
@@ -18,10 +21,44 @@ const updateBlogSchema = z.object({
   content: z.string().trim().min(10),
   coverImage: z.string().trim().nullable().optional(),
   productId: z.string().trim().nullable().optional(),
+  categoryId: z.string().trim().nullable().optional(),
+  subCategoryId: z.string().trim().nullable().optional(),
   seoTitle: z.string().trim().max(120).nullable().optional(),
   seoDescription: z.string().trim().max(260).nullable().optional(),
   isPublished: z.boolean().default(false),
 });
+
+async function resolveValidCategoryPair(
+  categoryId?: string | null,
+  subCategoryId?: string | null,
+): Promise<{ categoryId: string | null; subCategoryId: string | null }> {
+  const catId = categoryId || null;
+  const subId = subCategoryId || null;
+  if (!catId && !subId) return { categoryId: null, subCategoryId: null };
+
+  if (subId) {
+    const sub = await prisma.blogCategory.findUnique({
+      where: { id: subId },
+      select: { id: true, parentId: true },
+    });
+    if (sub && sub.parentId) {
+      return { categoryId: sub.parentId, subCategoryId: sub.id };
+    }
+    return { categoryId: catId, subCategoryId: null };
+  }
+
+  if (catId) {
+    const cat = await prisma.blogCategory.findUnique({
+      where: { id: catId },
+      select: { id: true, parentId: true },
+    });
+    if (!cat) return { categoryId: null, subCategoryId: null };
+    if (cat.parentId) return { categoryId: cat.parentId, subCategoryId: cat.id };
+    return { categoryId: cat.id, subCategoryId: null };
+  }
+
+  return { categoryId: null, subCategoryId: null };
+}
 
 export async function PUT(
   request: Request,
@@ -40,7 +77,13 @@ export async function PUT(
     return NextResponse.json({ error: "Blog post not found" }, { status: 404 });
   }
 
-  const json = await request.json().catch(() => undefined);
+  let json: unknown;
+  try {
+    json = await request.json();
+    assertNoQueryInjection(json);
+  } catch {
+    return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
+  }
   const parsed = updateBlogSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
@@ -57,6 +100,8 @@ export async function PUT(
     }
   }
 
+  const catPair = await resolveValidCategoryPair(data.categoryId, data.subCategoryId);
+
   const updated = await prisma.blogPost.update({
     where: { id },
     data: {
@@ -66,6 +111,8 @@ export async function PUT(
       content: data.content,
       coverImage: data.coverImage || null,
       productId: data.productId || null,
+      categoryId: catPair.categoryId,
+      subCategoryId: catPair.subCategoryId,
       seoTitle: data.seoTitle || null,
       seoDescription: data.seoDescription || null,
       isPublished: data.isPublished,
@@ -73,6 +120,8 @@ export async function PUT(
     },
     include: {
       product: { select: { id: true, title: true, slug: true } },
+      category: { select: { id: true, name: true, slug: true } },
+      subCategory: { select: { id: true, name: true, slug: true } },
     },
   });
 
@@ -85,10 +134,9 @@ export async function PUT(
     ipAddress: getClientIp(request),
   });
 
-  revalidatePath("/blog");
+  revalidateBlogCategoryPaths();
   revalidatePath(`/blog/${existing.slug}`);
   revalidatePath(`/blog/${updated.slug}`);
-  revalidatePath("/sitemap.xml");
   if (updated.product?.slug) {
     revalidatePath(`/products/${updated.product.slug}`);
   }
@@ -124,9 +172,8 @@ export async function DELETE(
     ipAddress: getClientIp(request),
   });
 
-  revalidatePath("/blog");
+  revalidateBlogCategoryPaths();
   revalidatePath(`/blog/${existing.slug}`);
-  revalidatePath("/sitemap.xml");
 
   return NextResponse.json({ deleted: true });
 }

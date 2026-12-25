@@ -7,6 +7,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   FileUp,
+  FolderTree,
   ImagePlus,
   Plus,
   Search,
@@ -28,6 +29,7 @@ import {
 } from "@/components/ui/dialog";
 import { BlogArticleRenderer } from "./BlogArticleRenderer";
 import { BlogStudioErrorBoundary } from "./BlogStudioErrorBoundary";
+import { CategoryManagerDialog } from "./CategoryManagerDialog";
 import type { TiptapRichEditorHandle } from "./TiptapRichEditor";
 
 const TiptapRichEditor = dynamic(
@@ -44,6 +46,7 @@ const TiptapRichEditor = dynamic(
 import { ensureHtmlForEditor, estimateReadingStats, slugifyTitle } from "./markdown-utils";
 import type {
   ImportedBlogDraft,
+  StudioBlogCategory,
   StudioBlogPost,
   StudioMediaItem,
   StudioProductItem,
@@ -51,6 +54,7 @@ import type {
 
 interface BlogStudioEditorProps {
   posts: StudioBlogPost[];
+  categories?: StudioBlogCategory[];
   products: StudioProductItem[];
   initialProductId: string | null;
   storeName?: string;
@@ -66,12 +70,17 @@ export function BlogStudioEditor(props: BlogStudioEditorProps) {
 
 function BlogStudioWorkspace({
   posts,
+  categories: initialCategories = [],
   products,
   initialProductId,
   storeName = "YarnCraftCo",
 }: BlogStudioEditorProps) {
   const router = useRouter();
   const richEditorRef = useRef<TiptapRichEditorHandle | null>(null);
+
+  const [categories, setCategories] = useState<StudioBlogCategory[]>(initialCategories);
+  const [categoryManagerOpen, setCategoryManagerOpen] = useState(false);
+  const [filterCategoryId, setFilterCategoryId] = useState<string>("all");
 
   const [editorOpen, setEditorOpen] = useState(Boolean(initialProductId));
   const [editingPost, setEditingPost] = useState<StudioBlogPost | null>(null);
@@ -84,9 +93,35 @@ function BlogStudioWorkspace({
   const [content, setContent] = useState("");
   const [coverImage, setCoverImage] = useState("");
   const [productId, setProductId] = useState(initialProductId ?? "");
+  const [categoryId, setCategoryId] = useState("");
+  const [subCategoryId, setSubCategoryId] = useState("");
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
   const [isPublished, setIsPublished] = useState(true);
+
+  const topCategories = useMemo(
+    () =>
+      categories
+        .filter((c) => !c.parentId)
+        .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name)),
+    [categories],
+  );
+
+  const availableSubCategories = useMemo(
+    () =>
+      categoryId
+        ? categories
+            .filter((c) => c.parentId === categoryId)
+            .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name))
+        : [],
+    [categories, categoryId],
+  );
+
+  const filteredPosts = useMemo(() => {
+    if (filterCategoryId === "all") return posts;
+    if (filterCategoryId === "uncategorized") return posts.filter((p) => !p.categoryId);
+    return posts.filter((p) => p.categoryId === filterCategoryId);
+  }, [posts, filterCategoryId]);
 
   const [isSaving, setSaving] = useState(false);
   const [isImportingFile, setImportingFile] = useState(false);
@@ -177,6 +212,8 @@ function BlogStudioWorkspace({
     setContent("");
     setCoverImage("");
     setProductId("");
+    setCategoryId("");
+    setSubCategoryId("");
     setSeoTitle("");
     setSeoDescription("");
     setIsPublished(true);
@@ -192,6 +229,8 @@ function BlogStudioWorkspace({
     setContent(ensureHtmlForEditor(post.content));
     setCoverImage(post.coverImage ?? "");
     setProductId(post.productId ?? "");
+    setCategoryId(post.categoryId ?? "");
+    setSubCategoryId(post.subCategoryId ?? "");
     setSeoTitle(post.seoTitle ?? "");
     setSeoDescription(post.seoDescription ?? "");
     setIsPublished(post.isPublished);
@@ -360,6 +399,8 @@ function BlogStudioWorkspace({
         content: content.trim(),
         coverImage: coverImage.trim() || null,
         productId: productId || null,
+        categoryId: categoryId || null,
+        subCategoryId: subCategoryId || null,
         seoTitle: seoTitle.trim() || null,
         seoDescription: seoDescription.trim() || null,
         isPublished,
@@ -632,6 +673,69 @@ function BlogStudioWorkspace({
               >
                 Choose or Upload Cover Image
               </Button>
+            </section>
+
+            {/* Blog Category & Sub-Category */}
+            <section className="space-y-3 rounded-xl border border-[#E5E7EB] bg-white p-5">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-[#111827]">Category &amp; Sub-Category</h2>
+                <button
+                  type="button"
+                  onClick={() => setCategoryManagerOpen(true)}
+                  className="text-xs font-medium text-[#D44D7A] hover:underline"
+                >
+                  Manage
+                </button>
+              </div>
+              <div className="space-y-2.5">
+                <div className="space-y-1">
+                  <Label htmlFor="studio-category" className="text-xs text-[#4B5563]">
+                    Main Category
+                  </Label>
+                  <select
+                    id="studio-category"
+                    value={categoryId}
+                    onChange={(e) => {
+                      setCategoryId(e.target.value);
+                      setSubCategoryId("");
+                    }}
+                    className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#111827]"
+                  >
+                    <option value="">Uncategorized</option>
+                    {topCategories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="studio-subcategory" className="text-xs text-[#4B5563]">
+                    Sub-Category
+                  </Label>
+                  <select
+                    id="studio-subcategory"
+                    value={subCategoryId}
+                    disabled={!categoryId || availableSubCategories.length === 0}
+                    onChange={(e) => setSubCategoryId(e.target.value)}
+                    className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#111827] disabled:bg-[#F9FAFB] disabled:text-[#9CA3AF]"
+                  >
+                    <option value="">
+                      {!categoryId
+                        ? "Select a main category first"
+                        : availableSubCategories.length === 0
+                          ? "No sub-categories yet"
+                          : "None (main category only)"}
+                    </option>
+                    {availableSubCategories.map((sub) => (
+                      <option key={sub.id} value={sub.id}>
+                        {sub.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </section>
 
             {/* Primary Featured Store Product */}
@@ -971,6 +1075,15 @@ function BlogStudioWorkspace({
             </div>
           </DialogContent>
         </Dialog>
+        <CategoryManagerDialog
+          open={categoryManagerOpen}
+          onOpenChange={setCategoryManagerOpen}
+          categories={categories}
+          onCategoriesChange={(next) => {
+            setCategories(next);
+            router.refresh();
+          }}
+        />
       </div>
     );
   }
@@ -983,11 +1096,20 @@ function BlogStudioWorkspace({
             Blog Studio
           </h1>
           <p className="mt-1 text-sm text-[#6B7280]">
-            Write SEO articles, import PDF/MD files, embed affiliate links, and showcase store products.
+            Write SEO articles, organize categories &amp; sub-categories, import PDF/MD files, and embed store products.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setCategoryManagerOpen(true)}
+            className="inline-flex flex-1 items-center justify-center gap-2 border-[#E5E7EB] bg-white text-xs text-[#111827] hover:bg-[#F9FAFB] sm:flex-initial"
+          >
+            <FolderTree className="h-4 w-4 text-[#D44D7A]" />
+            <span>Manage Categories</span>
+          </Button>
           <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#111827] transition-colors hover:bg-[#F9FAFB] sm:flex-initial">
             <FileUp className="h-4 w-4 text-[#4B5563]" />
             <span>{isImportingFile ? "Importing..." : "Import PDF / MD"}</span>
@@ -1009,12 +1131,54 @@ function BlogStudioWorkspace({
         </div>
       </div>
 
+      {/* Category Filter Strip */}
+      {topCategories.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setFilterCategoryId("all")}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              filterCategoryId === "all"
+                ? "bg-[#D44D7A] text-white"
+                : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#FFF5F8]"
+            }`}
+          >
+            All ({posts.length})
+          </button>
+          {topCategories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setFilterCategoryId(cat.id)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                filterCategoryId === cat.id
+                  ? "bg-[#D44D7A] text-white"
+                  : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#FFF5F8]"
+              }`}
+            >
+              {cat.name} ({posts.filter((p) => p.categoryId === cat.id).length})
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setFilterCategoryId("uncategorized")}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              filterCategoryId === "uncategorized"
+                ? "bg-[#111827] text-white"
+                : "border border-[#E5E7EB] bg-white text-[#6B7280] hover:bg-[#F9FAFB]"
+            }`}
+          >
+            Uncategorized ({posts.filter((p) => !p.categoryId).length})
+          </button>
+        </div>
+      )}
+
       <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white">
-        {posts.length === 0 ? (
+        {filteredPosts.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <p className="text-sm font-medium text-[#111827]">No blog articles yet</p>
+            <p className="text-sm font-medium text-[#111827]">No blog articles in this view</p>
             <p className="mt-1 text-xs text-[#6B7280]">
-              Write a new free pattern guide or import a PDF / Markdown file to get started.
+              Write a new article or import a PDF / Markdown file to get started.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <Button onClick={openCreate} className="bg-[#111827] text-white hover:bg-[#1F2937]">
@@ -1024,7 +1188,7 @@ function BlogStudioWorkspace({
           </div>
         ) : (
           <div className="divide-y divide-[#F3F4F6]">
-            {posts.map((post) => (
+            {filteredPosts.map((post) => (
               <div
                 key={post.id}
                 className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
@@ -1047,10 +1211,18 @@ function BlogStudioWorkspace({
                         {post.isPublished ? "Published" : "Draft"}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-[#6B7280]">
-                      /blog/{post.slug}
-                      {post.product ? ` · Featured: ${post.product.title}` : ""}
-                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#6B7280]">
+                      {post.category && (
+                        <span className="rounded-full bg-[#FCE8EF] px-2 py-0.5 text-[10px] font-semibold text-[#8C2449]">
+                          {post.category.name}
+                          {post.subCategory ? ` › ${post.subCategory.name}` : ""}
+                        </span>
+                      )}
+                      <span className="truncate">
+                        /blog/{post.slug}
+                        {post.product ? ` · Featured: ${post.product.title}` : ""}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -1085,6 +1257,16 @@ function BlogStudioWorkspace({
           </div>
         )}
       </div>
+
+      <CategoryManagerDialog
+        open={categoryManagerOpen}
+        onOpenChange={setCategoryManagerOpen}
+        categories={categories}
+        onCategoriesChange={(next) => {
+          setCategories(next);
+          router.refresh();
+        }}
+      />
     </div>
   );
 }

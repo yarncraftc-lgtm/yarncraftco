@@ -6,6 +6,9 @@ import { requireAdminSession } from "@/lib/auth-helpers";
 import { recordAdminAudit } from "@/lib/audit";
 import { getClientIp } from "@/lib/rate-limit";
 
+import { assertNoQueryInjection } from "@/lib/db/security";
+import { revalidateBlogCategoryPaths } from "@/lib/blog-categories";
+
 const blogPostSchema = z.object({
   title: z.string().trim().min(2).max(180),
   slug: z
@@ -18,10 +21,44 @@ const blogPostSchema = z.object({
   content: z.string().trim().min(10),
   coverImage: z.string().trim().nullable().optional(),
   productId: z.string().trim().nullable().optional(),
+  categoryId: z.string().trim().nullable().optional(),
+  subCategoryId: z.string().trim().nullable().optional(),
   seoTitle: z.string().trim().max(120).nullable().optional(),
   seoDescription: z.string().trim().max(260).nullable().optional(),
   isPublished: z.boolean().default(false),
 });
+
+async function resolveValidCategoryPair(
+  categoryId?: string | null,
+  subCategoryId?: string | null,
+): Promise<{ categoryId: string | null; subCategoryId: string | null }> {
+  const catId = categoryId || null;
+  const subId = subCategoryId || null;
+  if (!catId && !subId) return { categoryId: null, subCategoryId: null };
+
+  if (subId) {
+    const sub = await prisma.blogCategory.findUnique({
+      where: { id: subId },
+      select: { id: true, parentId: true },
+    });
+    if (sub && sub.parentId) {
+      return { categoryId: sub.parentId, subCategoryId: sub.id };
+    }
+    return { categoryId: catId, subCategoryId: null };
+  }
+
+  if (catId) {
+    const cat = await prisma.blogCategory.findUnique({
+      where: { id: catId },
+      select: { id: true, parentId: true },
+    });
+    if (!cat) return { categoryId: null, subCategoryId: null };
+    if (cat.parentId) return { categoryId: cat.parentId, subCategoryId: cat.id };
+    return { categoryId: cat.id, subCategoryId: null };
+  }
+
+  return { categoryId: null, subCategoryId: null };
+}
 
 export async function GET() {
   try {
@@ -34,6 +71,12 @@ export async function GET() {
     include: {
       product: {
         select: { id: true, title: true, slug: true },
+      },
+      category: {
+        select: { id: true, name: true, slug: true },
+      },
+      subCategory: {
+        select: { id: true, name: true, slug: true },
       },
     },
     orderBy: { updatedAt: "desc" },
@@ -50,7 +93,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const json = await request.json().catch(() => undefined);
+  let json: unknown;
+  try {
+    json = await request.json();
+    assertNoQueryInjection(json);
+  } catch {
+    return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
+  }
   const parsed = blogPostSchema.safeParse(json);
 
   if (!parsed.success) {
@@ -66,6 +115,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "A blog post with this slug already exists." }, { status: 409 });
   }
 
+  const catPair = await resolveValidCategoryPair(data.categoryId, data.subCategoryId);
+
   const created = await prisma.blogPost.create({
     data: {
       title: data.title,
@@ -74,6 +125,8 @@ export async function POST(request: Request) {
       content: data.content,
       coverImage: data.coverImage || null,
       productId: data.productId || null,
+      categoryId: catPair.categoryId,
+      subCategoryId: catPair.subCategoryId,
       seoTitle: data.seoTitle || null,
       seoDescription: data.seoDescription || null,
       isPublished: data.isPublished,
@@ -81,6 +134,8 @@ export async function POST(request: Request) {
     },
     include: {
       product: { select: { id: true, title: true, slug: true } },
+      category: { select: { id: true, name: true, slug: true } },
+      subCategory: { select: { id: true, name: true, slug: true } },
     },
   });
 
@@ -93,9 +148,8 @@ export async function POST(request: Request) {
     ipAddress: getClientIp(request),
   });
 
-  revalidatePath("/blog");
+  revalidateBlogCategoryPaths();
   revalidatePath(`/blog/${created.slug}`);
-  revalidatePath("/sitemap.xml");
   if (created.product?.slug) {
     revalidatePath(`/products/${created.product.slug}`);
   }

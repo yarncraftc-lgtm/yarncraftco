@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { siteConfig } from "@/config/site";
+import { getCachedBlogCategoryTree } from "@/lib/blog-categories";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ function parseTags(raw: string): string[] {
 }
 
 export async function GET() {
-  const [products, posts, settings] = await Promise.all([
+  const [products, posts, settings, categoryTree] = await Promise.all([
     prisma.product
       .findMany({
         where: { isActive: true, deletedAt: null },
@@ -47,6 +48,7 @@ export async function GET() {
     prisma.settings
       .findFirst({ orderBy: { createdAt: "desc" }, select: { storeName: true, contactEmail: true } })
       .catch(() => null),
+    getCachedBlogCategoryTree(),
   ]);
 
   const brandName =
@@ -90,6 +92,15 @@ export async function GET() {
     `- [Refund Policy](${siteConfig.url}/refund-policy): Instant digital download delivery and refund policy`,
     `- [Disclaimer](${siteConfig.url}/disclaimer): General crafting and external links disclaimer`,
     `- [DMCA & Copyright Policy](${siteConfig.url}/dmca): Intellectual property and takedown procedure`,
+    "",
+    `## Blog Categories & Sub-Categories (${categoryTree.length})`,
+    ...categoryTree.flatMap((cat) => [
+      `- [${cat.name}](${siteConfig.url}/blog/category/${cat.slug}): ${cat.description}`,
+      ...cat.children.map(
+        (sub) =>
+          `  - [${sub.name}](${siteConfig.url}/blog/category/${cat.slug}/${sub.slug}) (${sub.postCount} articles): ${sub.description}`,
+      ),
+    ]),
     "",
     `## Free Crochet Guides & Blog Articles (${posts.length})`,
     ...posts.map((post) => {

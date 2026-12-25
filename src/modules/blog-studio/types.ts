@@ -1,3 +1,14 @@
+export interface StudioBlogCategory {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  parentId: string | null;
+  sortOrder: number;
+  isActive: boolean;
+  postCount?: number;
+}
+
 export interface StudioBlogPost {
   id: string;
   slug: string;
@@ -7,6 +18,10 @@ export interface StudioBlogPost {
   coverImage: string | null;
   productId: string | null;
   product: { id: string; title: string; slug: string } | null;
+  categoryId: string | null;
+  subCategoryId: string | null;
+  category: { id: string; name: string; slug: string } | null;
+  subCategory: { id: string; name: string; slug: string } | null;
   seoTitle: string | null;
   seoDescription: string | null;
   isPublished: boolean;

@@ -23,7 +23,11 @@ export const revalidate = 60;
 const getBlogPostBySlug = cache(async (slug: string) => {
   return prisma.blogPost.findFirst({
     where: { slug, isPublished: true },
-    include: { product: true },
+    include: {
+      product: true,
+      category: { select: { id: true, name: true, slug: true } },
+      subCategory: { select: { id: true, name: true, slug: true } },
+    },
   });
 });
 
@@ -335,10 +339,35 @@ export default async function BlogArticlePage({
             Home
           </Link>
           <span className="shrink-0">/</span>
-          <Link href="/blog" className="shrink-0 hover:text-[#222222] hover:underline">
-            Free Patterns
-          </Link>
-          <span className="shrink-0">/</span>
+          {post.category ? (
+            <>
+              <Link
+                href={`/blog/category/${post.category.slug}`}
+                className="shrink-0 hover:text-[#D44D7A] hover:underline"
+              >
+                {post.category.name}
+              </Link>
+              <span className="shrink-0">/</span>
+              {post.subCategory && (
+                <>
+                  <Link
+                    href={`/blog/category/${post.category.slug}/${post.subCategory.slug}`}
+                    className="shrink-0 hover:text-[#D44D7A] hover:underline"
+                  >
+                    {post.subCategory.name}
+                  </Link>
+                  <span className="shrink-0">/</span>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <Link href="/blog" className="shrink-0 hover:text-[#222222] hover:underline">
+                Free Patterns
+              </Link>
+              <span className="shrink-0">/</span>
+            </>
+          )}
           <span className="min-w-0 max-w-full truncate text-[#222222]">{post.title}</span>
         </nav>
 

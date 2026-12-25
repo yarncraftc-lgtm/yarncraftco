@@ -264,24 +264,49 @@ model AdminAuditLog {
   @@index([targetType, targetId])
 }
 
+model BlogCategory {
+  id           String         @id @default(cuid()) @map("_id")
+  name         String
+  slug         String         @unique
+  description  String         @default("")
+  parentId     String?
+  sortOrder    Int            @default(0)
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  parent       BlogCategory?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children     BlogCategory[] @relation("CategoryTree")
+  primaryPosts BlogPost[]     @relation("PostCategory")
+  subPosts     BlogPost[]     @relation("PostSubCategory")
+
+  @@index([parentId, sortOrder])
+  @@index([isActive, sortOrder])
+}
+
 model BlogPost {
-  id             String    @id @default(cuid()) @map("_id")
-  slug           String    @unique
+  id             String        @id @default(cuid()) @map("_id")
+  slug           String        @unique
   title          String
-  excerpt        String    @default("")
+  excerpt        String        @default("")
   content        String
   coverImage     String?
   productId      String?
+  categoryId     String?
+  subCategoryId  String?
   seoTitle       String?
   seoDescription String?
-  isPublished    Boolean   @default(false)
+  isPublished    Boolean       @default(false)
   publishedAt    DateTime?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
-  product        Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  product        Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  category       BlogCategory? @relation("PostCategory", fields: [categoryId], references: [id], onDelete: SetNull)
+  subCategory    BlogCategory? @relation("PostSubCategory", fields: [subCategoryId], references: [id], onDelete: SetNull)
 
   @@index([isPublished, publishedAt])
   @@index([productId])
+  @@index([categoryId, isPublished, publishedAt])
+  @@index([subCategoryId, isPublished, publishedAt])
 }
 
 model MediaAsset {

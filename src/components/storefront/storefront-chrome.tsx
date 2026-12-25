@@ -22,7 +22,9 @@ import { isShopSaleActive } from "@/lib/pricing";
 import type { PublicSettings } from "@/lib/serializers";
 import { useCart } from "@/components/storefront/cart-provider";
 import { YarnCraftBrand, YarnCraftMark } from "@/components/brand/yarncraftco-logo";
+import { HeaderCategoryNav } from "@/components/storefront/header-category-nav";
 import { openCookieConsentBanner } from "@/components/storefront/cookie-consent-banner";
+import type { PublicBlogCategory } from "@/lib/blog-categories";
 
 const AuthModal = dynamic(
   () => import("@/components/auth/auth-modal").then((m) => m.AuthModal),
@@ -31,6 +33,7 @@ const AuthModal = dynamic(
 
 interface EtsyHeaderProps {
   settings: PublicSettings | null;
+  categories?: PublicBlogCategory[];
   search?: string;
   onSearchChange?: (value: string) => void;
   favoriteCount?: number;
@@ -40,6 +43,7 @@ interface EtsyHeaderProps {
 
 export function EtsyHeader({
   settings,
+  categories,
   search = "",
   onSearchChange,
   favoriteCount = 0,
@@ -243,84 +247,8 @@ export function EtsyHeader({
         </div>
       </div>
 
-      {/* Primary Site Navigation */}
-      <nav
-        aria-label="Primary navigation"
-        className="border-t border-[#F4E1E8] bg-[#FFF8FA]/90"
-      >
-        <div className="container mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-1.5 text-xs font-medium text-[#4B4742] sm:gap-2 sm:px-6 sm:text-sm">
-          <Link
-            href="/"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/" || pathname?.startsWith("/blog")
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            Blog &amp; Free Guides
-          </Link>
-          <Link
-            href="/shop"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/shop" || pathname?.startsWith("/products")
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            Shop
-          </Link>
-          <Link
-            href="/about"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/about"
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            About Us
-          </Link>
-          <Link
-            href="/contact"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/contact"
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            Contact Us
-          </Link>
-          <Link
-            href="/privacy-policy"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/privacy-policy"
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/terms"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/terms"
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            Terms
-          </Link>
-          <Link
-            href="/disclaimer"
-            className={`shrink-0 rounded-full px-3 py-1 transition-colors ${
-              pathname === "/disclaimer"
-                ? "bg-[#FCE8EF] font-semibold text-[#D44D7A]"
-                : "hover:bg-[#FCE8EF]/60 hover:text-[#241A1E]"
-            }`}
-          >
-            Disclaimer
-          </Link>
-        </div>
-      </nav>
+      {/* Primary Site Navigation with Blog Category & Sub-Category Dropdowns */}
+      <HeaderCategoryNav initialCategories={categories} />
       {authModalOpen && (
         <AuthModal
           open={authModalOpen}

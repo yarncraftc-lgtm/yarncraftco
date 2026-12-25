@@ -9,6 +9,7 @@ export {
   formatPdfTextToMarkdown,
 } from "./markdown-utils";
 export type {
+  StudioBlogCategory,
   StudioBlogPost,
   StudioProductItem,
   StudioMediaItem,

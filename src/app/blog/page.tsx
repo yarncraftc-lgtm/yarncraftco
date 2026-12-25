@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getCachedPublicSettings } from "@/lib/settings-cache";
+import { getCachedBlogCategoryTree } from "@/lib/blog-categories";
 import { siteConfig } from "@/config/site";
 import {
   EtsyFooter,
@@ -63,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const [posts, settings] = await Promise.all([
+  const [posts, settings, categoryTree] = await Promise.all([
     prisma.blogPost
       .findMany({
         where: { isPublished: true },
@@ -77,11 +78,14 @@ export default async function BlogIndexPage() {
           publishedAt: true,
           createdAt: true,
           product: { select: { title: true, slug: true } },
+          category: { select: { name: true, slug: true } },
+          subCategory: { select: { name: true, slug: true } },
         },
         orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
       })
       .catch(() => []),
     getCachedPublicSettings().catch(() => null),
+    getCachedBlogCategoryTree(),
   ]);
 
   const storeName = settings?.storeName ?? siteConfig.name;
@@ -122,7 +126,7 @@ export default async function BlogIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <EtsyHeader settings={settings} />
+      <EtsyHeader settings={settings} categories={categoryTree} />
 
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-[#6B7280]">
@@ -141,6 +145,19 @@ export default async function BlogIndexPage() {
             Free crochet patterns, step-by-step amigurumi tutorials, and creative guides by{" "}
             {storeName}.
           </p>
+          {categoryTree.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              {categoryTree.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/blog/category/${cat.slug}`}
+                  className="rounded-full border border-[#EED6DF] bg-[#FFF8FA] px-3.5 py-1.5 text-xs font-semibold text-[#8C2449] transition-colors hover:border-[#D44D7A] hover:bg-[#FCE8EF]"
+                >
+                  {cat.name} ({cat.postCount})
+                </Link>
+              ))}
+            </div>
+          )}
         </header>
 
         {posts.length === 0 ? (

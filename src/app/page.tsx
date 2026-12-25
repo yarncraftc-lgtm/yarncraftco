@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCachedPublicSettings } from "@/lib/settings-cache";
+import { getCachedBlogCategoryTree } from "@/lib/blog-categories";
 import { siteConfig } from "@/config/site";
 import {
   EtsyFooter,
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [posts, settings] = await Promise.all([
+  const [posts, settings, categoryTree] = await Promise.all([
     prisma.blogPost
       .findMany({
         where: { isPublished: true },
@@ -62,6 +63,8 @@ export default async function HomePage() {
           publishedAt: true,
           createdAt: true,
           product: { select: { title: true, slug: true } },
+          category: { select: { name: true, slug: true } },
+          subCategory: { select: { name: true, slug: true } },
         },
         orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
       })
@@ -70,6 +73,7 @@ export default async function HomePage() {
         return [];
       }),
     getCachedPublicSettings().catch(() => null),
+    getCachedBlogCategoryTree(),
   ]);
 
   const storeName = settings?.storeName ?? siteConfig.name;
@@ -172,7 +176,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <EtsyHeader settings={settings} />
+      <EtsyHeader settings={settings} categories={categoryTree} />
 
       {/* Full-Width Editorial Hero Banner */}
       <section className="relative overflow-hidden border-b border-[#EFE0E5] bg-[#FAF1F3]">
@@ -265,7 +269,19 @@ export default async function HomePage() {
                 </Link>
               )}
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center gap-1.5 text-[11.5px] text-[#6E6166]">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-[#6E6166]">
+                  {post.category && (
+                    <Link
+                      href={
+                        post.subCategory
+                          ? `/blog/category/${post.category.slug}/${post.subCategory.slug}`
+                          : `/blog/category/${post.category.slug}`
+                      }
+                      className="rounded-full bg-[#FCE8EF] px-2 py-0.5 text-[10px] font-semibold text-[#8C2449] hover:bg-[#F7D7E3]"
+                    >
+                      {post.subCategory ? post.subCategory.name : post.category.name}
+                    </Link>
+                  )}
                   <Calendar className="h-3.5 w-3.5 shrink-0 text-[#B53762]/75" strokeWidth={1.7} />
                   <span className="truncate font-medium text-[#52464A]">By Muhammad Qadeer</span>
                   <span>·</span>

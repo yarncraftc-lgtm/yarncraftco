@@ -29,7 +29,7 @@ function extractMarkdownImageUrls(content: string): string[] {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
-    const [products, blogPosts] = await Promise.all([
+    const [products, blogPosts, blogCategories] = await Promise.all([
       prisma.product.findMany({
         where: { isActive: true, deletedAt: null },
         select: { slug: true, updatedAt: true, images: true },
@@ -40,7 +40,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true, coverImage: true, content: true },
         orderBy: { updatedAt: "desc" },
       }),
+      prisma.blogCategory
+        .findMany({
+          where: { isActive: true },
+          select: { id: true, slug: true, parentId: true, updatedAt: true },
+        })
+        .catch(() => []),
     ]);
+
+    const catById = new Map(blogCategories.map((c) => [c.id, c]));
+    const categoryEntries: MetadataRoute.Sitemap = blogCategories.map((c) => {
+      const parent = c.parentId ? catById.get(c.parentId) : null;
+      const url = parent
+        ? `${siteConfig.url}/blog/category/${parent.slug}/${c.slug}`
+        : `${siteConfig.url}/blog/category/${c.slug}`;
+      return {
+        url,
+        lastModified: c.updatedAt,
+        changeFrequency: "weekly" as const,
+        priority: parent ? 0.8 : 0.85,
+      };
+    });
 
     const latestModified = products[0]?.updatedAt ?? new Date();
 
@@ -153,7 +173,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
     // Exclude parameterized /?tag=... query URLs from sitemap so Google only indexes canonical pages
-    return [...baseEntries, ...productEntries, ...blogEntries];
+    return [...baseEntries, ...categoryEntries, ...productEntries, ...blogEntries];
   } catch {
     return [
       {
