@@ -5,9 +5,9 @@ import { getToken } from "next-auth/jwt";
 export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
-  // Prevent search engines from indexing parameterized homepage filter/search URLs
+  // Prevent search engines from indexing parameterized filter/search URLs
   if (
-    pathname === "/" &&
+    (pathname === "/" || pathname === "/shop") &&
     (searchParams.has("tag") || searchParams.has("q") || searchParams.has("favorites"))
   ) {
     const response = NextResponse.next();
@@ -64,5 +64,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/", "/shop", "/admin/:path*", "/api/admin/:path*"],
 };

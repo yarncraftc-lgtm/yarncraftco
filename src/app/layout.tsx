@@ -63,19 +63,23 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: ["/favicon.svg"],
     },
     keywords: [
-      "sewing patterns",
       "crochet patterns",
+      "free crochet patterns",
       "amigurumi PDF patterns",
+      "crochet blanket patterns",
+      "temperature blanket crochet",
+      "beginner crochet tutorials",
+      "granny square blanket",
       "instant digital downloads",
-      "printable craft patterns",
       "DIY plushie patterns",
-      "digital craft templates",
+      "printable craft patterns",
       storeName,
     ],
     alternates: {
       canonical: "/",
       types: {
         "application/rss+xml": `${siteConfig.url}/feed.xml`,
+        "text/plain": `${siteConfig.url}/llms.txt`,
       },
     },
     verification: {
@@ -93,10 +97,11 @@ export async function generateMetadata(): Promise<Metadata> {
         follow: true,
         "max-image-preview": "large",
         "max-snippet": -1,
+        "max-video-preview": -1,
       },
     },
     openGraph: {
-      title: `${storeName} — Instant Digital Downloads`,
+      title: `${storeName} — Crochet Blog, Free Patterns & Pattern Shop`,
       description: siteConfig.description,
       url: siteConfig.url,
       siteName: storeName,
@@ -113,7 +118,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${storeName} — Instant Digital Downloads`,
+      title: `${storeName} — Crochet Blog, Free Patterns & Pattern Shop`,
       description: siteConfig.description,
       images: [siteConfig.ogImage],
     },

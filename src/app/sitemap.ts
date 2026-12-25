@@ -124,7 +124,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             const abs = img.startsWith("http")
               ? img
               : `${siteConfig.url}${img.startsWith("/") ? "" : "/"}${img}`;
-            return abs.replace(/^https?:\/\/(?:sewvelvet|yarncraftco)\.com\//i, "https://www.yarncraftco.com/");
+            return abs.replace(/^https?:\/\/(?:sewvelvet|yarncraftco)\.com\//i, `${siteConfig.url}/`);
           }),
         ),
       ).slice(0, 10);

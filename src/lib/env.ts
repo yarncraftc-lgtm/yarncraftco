@@ -12,7 +12,7 @@ const envSchema = z
     SMTP_URL: z.string().optional(),
     STORE_NAME: z.string().optional(),
     STORE_CONTACT_EMAIL: z.string().optional(),
-    STORAGE_PROVIDER: z.enum(["local", "s3", "r2", "supabase"] as const).optional(),
+    STORAGE_PROVIDER: z.enum(["local", "b2", "s3", "r2", "supabase"] as const).optional(),
     LOCAL_STORAGE_DIR: z.string().optional(),
     STORAGE_BUCKET: z.string().optional(),
     STORAGE_BASE_URL: z.string().optional(),

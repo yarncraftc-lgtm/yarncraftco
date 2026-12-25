@@ -1,6 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { subDays, subHours, startOfDay } from "date-fns";
 
+/**
+ * Pure ORM + application-layer dashboard metrics.
+ * Uses zero raw SQL so analytics behave identically on PostgreSQL and MongoDB Atlas.
+ */
 export async function getDashboardMetrics() {
   const now = new Date();
   const start24h = subHours(now, 24);
@@ -19,8 +23,8 @@ export async function getDashboardMetrics() {
     checkouts24h,
     totalViewsAgg,
     recentOrdersRaw,
-    uniqueCustomersRows,
-    topProductSalesRows,
+    allOrderEmails,
+    paidOrders30dItems,
     topViewedProducts,
   ] = await Promise.all([
     prisma.order.aggregate({
@@ -59,34 +63,27 @@ export async function getDashboardMetrics() {
         createdAt: true,
       },
     }),
-    prisma.$queryRaw<Array<{ count: bigint }>>`
-      SELECT COUNT(DISTINCT LOWER(TRIM("customerEmail"))) AS count
-      FROM "Order"
-      WHERE TRIM("customerEmail") <> ''
-    `,
-    prisma.$queryRaw<
-      Array<{
-        productId: string;
-        title: string;
-        count: bigint;
-        revenue: bigint;
-        views: number;
-      }>
-    >`
-      SELECT
-        oi."productId" AS "productId",
-        COALESCE(p."title", MAX(oi."title")) AS "title",
-        COALESCE(SUM(oi."quantity"), 0)::bigint AS "count",
-        COALESCE(SUM(oi."priceIDR" * oi."quantity"), 0)::bigint AS "revenue",
-        COALESCE(p."viewCount", 0) AS "views"
-      FROM "OrderItem" oi
-      INNER JOIN "Order" o ON o."id" = oi."orderId"
-      LEFT JOIN "Product" p ON p."id" = oi."productId"
-      WHERE o."status" = 'paid' AND o."createdAt" >= ${start30d}
-      GROUP BY oi."productId", p."title", p."viewCount"
-      ORDER BY "revenue" DESC, "views" DESC
-      LIMIT 6
-    `,
+    prisma.order.findMany({
+      take: 10000,
+      select: { customerEmail: true },
+    }),
+    prisma.order.findMany({
+      where: { status: "paid", createdAt: { gte: start30d } },
+      take: 5000,
+      select: {
+        orderItems: {
+          select: {
+            productId: true,
+            title: true,
+            quantity: true,
+            priceIDR: true,
+            product: {
+              select: { title: true, viewCount: true },
+            },
+          },
+        },
+      },
+    }),
     prisma.product.findMany({
       where: { deletedAt: null },
       orderBy: { viewCount: "desc" },
@@ -103,15 +100,44 @@ export async function getDashboardMetrics() {
   const avgOrderValue = paidOrders30dCount > 0 ? revenue30d / paidOrders30dCount : 0;
   const conversionRate = allOrdersCount > 0 ? paidOrdersCount / allOrdersCount : 0;
   const totalViews = totalViewsAgg._sum.viewCount ?? 0;
-  const uniqueCustomers = Number(uniqueCustomersRows[0]?.count ?? 0);
 
-  const topProducts = topProductSalesRows.map((row) => ({
-    productId: row.productId,
-    title: row.title,
-    count: Number(row.count),
-    revenue: Number(row.revenue),
-    views: Number(row.views),
-  }));
+  const uniqueCustomerSet = new Set<string>();
+  for (const row of allOrderEmails) {
+    const normalized = row.customerEmail.trim().toLowerCase();
+    if (normalized) uniqueCustomerSet.add(normalized);
+  }
+  const uniqueCustomers = uniqueCustomerSet.size;
+
+  const productStats = new Map<
+    string,
+    { productId: string; title: string; count: number; revenue: number; views: number }
+  >();
+
+  for (const order of paidOrders30dItems) {
+    for (const item of order.orderItems) {
+      const existing = productStats.get(item.productId);
+      const itemRevenue = item.priceIDR * item.quantity;
+      if (existing) {
+        existing.count += item.quantity;
+        existing.revenue += itemRevenue;
+      } else {
+        productStats.set(item.productId, {
+          productId: item.productId,
+          title: item.product?.title || item.title,
+          count: item.quantity,
+          revenue: itemRevenue,
+          views: item.product?.viewCount ?? 0,
+        });
+      }
+    }
+  }
+
+  const topProducts = Array.from(productStats.values())
+    .sort((a, b) => {
+      if (b.revenue !== a.revenue) return b.revenue - a.revenue;
+      return b.views - a.views;
+    })
+    .slice(0, 6);
 
   if (topProducts.length < 6) {
     const seen = new Set(topProducts.map((p) => p.productId));

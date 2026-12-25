@@ -1,15 +1,28 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { toPublicProduct } from "@/lib/serializers";
+import {
+  parseBoundedPagination,
+  safeSearchQuerySchema,
+  safeTagSchema,
+} from "@/lib/db/security";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const searchQuery = searchParams.get("q")?.trim();
-  const tag = searchParams.get("tag")?.trim()?.toLowerCase();
-  const limitParam = Number(searchParams.get("limit") ?? "100");
-  const offsetParam = Number(searchParams.get("offset") ?? "0");
-  const take = Number.isFinite(limitParam) ? Math.min(Math.max(Math.trunc(limitParam), 1), 100) : 100;
-  const skip = Number.isFinite(offsetParam) ? Math.max(Math.trunc(offsetParam), 0) : 0;
+  const searchParsed = safeSearchQuerySchema.safeParse(searchParams.get("q") ?? "");
+  const tagParsed = safeTagSchema.safeParse(searchParams.get("tag") ?? "");
+
+  if (!searchParsed.success || !tagParsed.success) {
+    return NextResponse.json({ error: "Invalid query parameters" }, { status: 400 });
+  }
+
+  const searchQuery = searchParsed.data;
+  const tag = tagParsed.data;
+  const { take, skip } = parseBoundedPagination(
+    searchParams.get("limit"),
+    searchParams.get("offset"),
+    100,
+  );
 
   const products = await prisma.product.findMany({
     where: {
