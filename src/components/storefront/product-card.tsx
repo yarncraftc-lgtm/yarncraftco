@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import { formatIDR } from "@/lib/currency";
 import { getEffectivePrice, type ShopSaleConfig } from "@/lib/pricing";
@@ -46,22 +47,43 @@ export function EtsyProductCard({
       ? `${rawImage}?w=480`
       : rawImage;
 
+  const [imgSrc, setImgSrc] = useState(cardImageSrc);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setImgSrc(cardImageSrc);
+    setLoaded(false);
+  }, [cardImageSrc]);
+
   return (
-    <article
-      className={`group flex flex-col ${
-        priority ? "" : "[content-visibility:auto] [contain-intrinsic-size:auto_280px]"
-      }`}
-    >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#F2DCE4] bg-[#FCE8EF]/40">
+    <article className="group flex flex-col">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#F2DCE4] bg-[#FCE8EF]/60">
+        {!loaded && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 animate-pulse bg-gradient-to-r from-[#FCE8EF]/60 via-[#FFF5F8] to-[#FCE8EF]/60"
+          />
+        )}
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           <Image
-            src={cardImageSrc}
+            src={imgSrc}
             alt={product.title}
             fill
             priority={priority}
+            loading="eager"
+            decoding="async"
             fetchPriority={priority ? "high" : "auto"}
             sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 24vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            onLoad={() => setLoaded(true)}
+            onError={() => {
+              if (imgSrc !== "/placeholder.svg") {
+                setImgSrc("/placeholder.svg");
+              }
+              setLoaded(true);
+            }}
+            className={`object-cover transition-all duration-300 group-hover:scale-[1.03] ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
           />
         </Link>
 

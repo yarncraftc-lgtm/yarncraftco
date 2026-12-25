@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { prisma } from "@/lib/prisma";
 import type { PublicProduct } from "@/lib/serializers";
 import { getCachedPublicSettings } from "@/lib/settings-cache";
@@ -108,6 +109,15 @@ export default async function ShopPage() {
       updatedAt: record.updatedAt,
     };
   });
+
+  // Emit <link rel="preload" as="image"> for the first 8 shop product covers
+  for (const product of products.slice(0, 8)) {
+    const raw = product.images[0];
+    if (!raw) continue;
+    const href =
+      raw.startsWith("/api/media/") && !raw.includes("?") ? `${raw}?w=480` : raw;
+    preload(href, { as: "image", fetchPriority: "high" });
+  }
 
   const ratingsByProductId: Record<string, ProductRatingSummary> = {};
   for (const group of reviewGroups) {

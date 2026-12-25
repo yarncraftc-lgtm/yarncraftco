@@ -1,8 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { fetchMediaObjectFromB2 } from "@/lib/storage";
+import { safeIdSchema } from "@/lib/db/security";
 
 const ALLOWED_WIDTHS = [320, 480, 640, 800, 960, 1200];
+
+const CACHE_HEADERS = {
+  "Cache-Control": "public, s-maxage=31536000, max-age=31536000, immutable",
+  "CDN-Cache-Control": "public, s-maxage=31536000, immutable",
+  "Vercel-CDN-Cache-Control": "public, s-maxage=31536000, immutable",
+};
 
 function pickTargetWidth(raw: string | null): number {
   const parsed = Number(raw);
@@ -18,7 +25,7 @@ export async function GET(
   context: { params: Promise<{ id: string }> },
 ) {
   const { id } = await context.params;
-  if (!id) {
+  if (!id || !safeIdSchema.safeParse(id).success) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
@@ -30,7 +37,7 @@ export async function GET(
       status: 304,
       headers: {
         ETag: etag,
-        "Cache-Control": "public, s-maxage=31536000, max-age=31536000, immutable",
+        ...CACHE_HEADERS,
       },
     });
   }
@@ -79,7 +86,7 @@ export async function GET(
     headers: {
       "Content-Type": contentType,
       ETag: etag,
-      "Cache-Control": "public, s-maxage=31536000, max-age=31536000, immutable",
+      ...CACHE_HEADERS,
       "Content-Disposition": `inline; filename="${asset.fileName}"`,
     },
   });
