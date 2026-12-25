@@ -66,14 +66,5 @@ export async function POST(request: Request) {
     throw err;
   }
 
-  // Link any previous guest orders with this email to the newly created customer account (uses customerEmail index)
-  await prisma.order.updateMany({
-    where: {
-      customerEmail: email,
-      userId: null,
-    },
-    data: { userId: user.id },
-  });
-
   return NextResponse.json(user, { status: 201 });
 }

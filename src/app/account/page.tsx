@@ -26,15 +26,11 @@ export default async function AccountPage() {
     redirect("/?auth=signin&callbackUrl=/account");
   }
 
-  const userEmail = (session.user.email ?? "").toLowerCase();
   const [settings, orderRecords] = await Promise.all([
     getCachedPublicSettings(),
     prisma.order.findMany({
       where: {
-        OR: [
-          { userId: session.user.id },
-          ...(userEmail ? [{ customerEmail: userEmail }] : []),
-        ],
+        userId: session.user.id,
       },
       take: 100,
       include: {

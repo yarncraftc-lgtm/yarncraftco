@@ -43,15 +43,11 @@ export async function GET(
         { headers: privateHeaders },
       );
     }
-    const normalizedEmail = session.user.email.toLowerCase();
     const [paidOrder, existingReview] = await Promise.all([
       prisma.order.findFirst({
         where: {
           status: "paid",
-          OR: [
-            { userId: session.user.id },
-            { customerEmail: normalizedEmail },
-          ],
+          userId: session.user.id,
           orderItems: { some: { productId: product.id } },
         },
         select: { id: true },
@@ -139,16 +135,12 @@ export async function POST(
   const isAdminOrStaff = session.user.role === "ADMIN" || session.user.role === "STAFF";
 
   if (!isAdminOrStaff) {
-    const normalizedEmail = session.user.email.toLowerCase();
     // Verify the signed-in customer has a completed paid purchase and hasn't reviewed yet in parallel
     const [verifiedOrder, existingReview] = await Promise.all([
       prisma.order.findFirst({
         where: {
           status: "paid",
-          OR: [
-            { userId: session.user.id },
-            { customerEmail: normalizedEmail },
-          ],
+          userId: session.user.id,
           orderItems: {
             some: { productId: product.id },
           },
