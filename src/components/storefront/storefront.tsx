@@ -225,7 +225,7 @@ export function Storefront({
                 onToggleFavorite={toggleFavorite}
                 onQuickView={setDetailProduct}
                 onAddToCart={(item) => addItem(item, { openDrawer: true })}
-                priority={index < 12}
+                priority={index < 8}
               />
             ))}
           </div>
